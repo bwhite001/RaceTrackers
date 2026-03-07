@@ -285,6 +285,43 @@ function compareTemplateToTRAQ(template, traqData) {
   return changes;
 }
 
+// ─── Step 6: Diff display ────────────────────────────────────────────────────
+
+function formatDiff(proposedTemplates) {
+  let out = '\n' + chalk.bold('─'.repeat(60)) + '\n';
+  out += chalk.bold('  PROPOSED CHANGES') + '\n';
+  out += chalk.bold('─'.repeat(60)) + '\n\n';
+
+  let anyChanges = false;
+
+  for (const { race, changes, gpxCoords } of proposedTemplates) {
+    const hasGpx = gpxCoords && gpxCoords.length > 0;
+    if (changes.length === 0 && !hasGpx) continue;
+    anyChanges = true;
+
+    out += chalk.cyan(`  ${race.id}.json:\n\n`);
+
+    for (const c of changes) {
+      const oldVal = typeof c.old === 'object' ? JSON.stringify(c.old) : c.old;
+      const newVal = typeof c.new === 'object' ? JSON.stringify(c.new) : c.new;
+      out += chalk.red(`  -  "${c.field}": ${JSON.stringify(oldVal ?? null)}\n`);
+      out += chalk.green(`  +  "${c.field}": ${JSON.stringify(newVal)}\n\n`);
+    }
+
+    if (hasGpx) {
+      out += chalk.gray(`  ~  "checkpoints": [\n`);
+      for (const coord of gpxCoords) {
+        out += chalk.green(`  +    CP${coord.number} location → ${coord.location}\n`);
+      }
+      out += chalk.gray(`  ~  ]\n\n`);
+    }
+  }
+
+  if (!anyChanges) out += chalk.gray('  No changes to display.\n');
+  out += chalk.bold('─'.repeat(60)) + '\n';
+  return out;
+}
+
 // ─── Main ─────────────────────────────────────────────────────────────────────
 
 async function main() {
@@ -424,7 +461,32 @@ async function main() {
   });
 
   // TODO: Steps 6–7
-  console.log('\n' + chalk.yellow('  (Steps 6–7 not yet implemented)'));
+  // Step 6: Show diff and confirm
+  header(6, 7, 'Review proposed changes...');
+
+  console.log(formatDiff(proposedTemplates));
+
+  if (DRY_RUN) {
+    console.log(chalk.yellow('  DRY RUN — skipping write and commit.\n'));
+    process.exit(0);
+  }
+
+  if (!CI) {
+    const { apply } = await prompts({
+      type: 'confirm', name: 'apply',
+      message: 'Apply these changes?',
+      initial: true
+    });
+    if (!apply) {
+      console.log(chalk.yellow('\n  Cancelled — no changes made.'));
+      process.exit(0);
+    }
+  } else {
+    info('CI mode: auto-applying changes');
+  }
+
+  // TODO: Step 7
+  console.log('\n' + chalk.yellow('  (Step 7 not yet implemented)'));
 }
 
 main().catch(err => {
