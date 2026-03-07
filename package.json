@@ -86,7 +86,9 @@
     "generate:guide": "node test/e2e/playwright/generate-guide.js",
     "generate:guide:pdfs": "node test/e2e/playwright/generate-guide-pdfs.js",
     "generate:journeys": "node test/e2e/playwright/generate-journey-docs.js",
-    "generate:gpx-guide": "node scripts/generate-gpx-guide.js"
+    "generate:gpx-guide": "node scripts/generate-gpx-guide.js",
+    "sync-templates": "node scripts/sync-templates.js",
+    "sync-templates:dry": "node scripts/sync-templates.js --dry-run"
   },
   "dependencies": {
     "@headlessui/react": "^2.2.9",
