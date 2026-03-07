@@ -17,6 +17,7 @@ import { fileURLToPath } from 'url';
 import chalk from 'chalk';
 import prompts from 'prompts';
 import * as cheerio from 'cheerio';
+import { XMLParser } from 'fast-xml-parser';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -122,6 +123,135 @@ function normaliseTime(raw) {
   const m = raw.match(/(\d{1,2}):(\d{2})(?::(\d{2}))?/);
   if (!m) return raw;
   return `${m[1].padStart(2, '0')}:${m[2]}:${m[3] || '00'}`;
+}
+
+// ─── Steps 4–5: GPX parsing ──────────────────────────────────────────────────
+
+const XML_PARSER = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: '@_' });
+
+function parseGPX(gpxString) {
+  const doc = XML_PARSER.parse(gpxString);
+  const gpx = doc.gpx || {};
+
+  const rawWpts   = gpx.wpt ? (Array.isArray(gpx.wpt) ? gpx.wpt : [gpx.wpt]) : [];
+  const waypoints = rawWpts.map(w => ({
+    lat:  parseFloat(w['@_lat']),
+    lon:  parseFloat(w['@_lon']),
+    name: w.name || ''
+  }));
+
+  const trk        = gpx.trk    ? (Array.isArray(gpx.trk)    ? gpx.trk[0]    : gpx.trk)    : null;
+  const trkseg     = trk?.trkseg ? (Array.isArray(trk.trkseg) ? trk.trkseg[0] : trk.trkseg) : null;
+  const rawTrk     = trkseg?.trkpt ? (Array.isArray(trkseg.trkpt) ? trkseg.trkpt : [trkseg.trkpt]) : [];
+  const trackPoints = rawTrk.map(p => ({
+    lat: parseFloat(p['@_lat']),
+    lon: parseFloat(p['@_lon'])
+  }));
+
+  return { waypoints, trackPoints };
+}
+
+function extractFromWaypoints(waypoints, count) {
+  return waypoints.slice(0, count).map((w, i) => ({
+    number: i + 1,
+    location: `${w.lat.toFixed(6)}, ${w.lon.toFixed(6)}`
+  }));
+}
+
+function distributeEvenly(trackPoints, count) {
+  const interval = Math.floor(trackPoints.length / (count + 1));
+  return Array.from({ length: count }, (_, i) => {
+    const pt = trackPoints[(i + 1) * interval] || trackPoints[trackPoints.length - 1];
+    return { number: i + 1, location: `${pt.lat.toFixed(6)}, ${pt.lon.toFixed(6)}` };
+  });
+}
+
+async function tryDownloadGPX(gpxPath, downloadUrl) {
+  if (!downloadUrl) return false;
+  try {
+    info(`Downloading GPX from ${downloadUrl}`);
+    const res = await fetch(downloadUrl, { signal: AbortSignal.timeout(30_000) });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    await fs.writeFile(gpxPath, await res.text(), 'utf-8');
+    ok(`GPX downloaded to ${gpxPath}`);
+    return true;
+  } catch (err) {
+    warn(`GPX download failed: ${err.message}`);
+    return false;
+  }
+}
+
+async function processGPX(race, template) {
+  const gpxPath = path.join(ROOT, race.gpxFile);
+  let gpxExists = false;
+  try { await fs.access(gpxPath); gpxExists = true; } catch { /* not found */ }
+
+  if (!gpxExists) {
+    warn(`GPX not found: ${race.gpxFile}`);
+
+    if (CI) {
+      const downloaded = await tryDownloadGPX(gpxPath, race.gpxDownloadUrl);
+      if (!downloaded) {
+        warn('CI mode: keeping existing checkpoint coordinates');
+        return null;
+      }
+    } else {
+      if (race.alltrailsUrl) info(`AllTrails: ${race.alltrailsUrl}`);
+      info('Run: node scripts/extract-alltrails-gpx.js <url> <race-id>');
+      info('Then place the GPX at the path above and continue.');
+
+      const { action } = await prompts({
+        type: 'select', name: 'action',
+        message: 'GPX not found — what would you like to do?',
+        choices: [
+          { title: "I've placed the GPX file — continue", value: 'continue' },
+          { title: 'Skip GPX update for this race',        value: 'skip' },
+          { title: 'Abort sync',                           value: 'abort' }
+        ]
+      });
+      if (action === 'abort') { console.log(chalk.red('\nAborted.')); process.exit(1); }
+      if (action === 'skip')  return null;
+
+      try { await fs.access(gpxPath); } catch {
+        warn('GPX still not found — skipping');
+        return null;
+      }
+    }
+  }
+
+  const { waypoints, trackPoints } = parseGPX(await fs.readFile(gpxPath, 'utf-8'));
+  const count = template.checkpoints.length;
+
+  if (waypoints.length >= count) {
+    ok(`${template.name}: ${waypoints.length} waypoints → Strategy A`);
+    return extractFromWaypoints(waypoints, count);
+  }
+
+  if (trackPoints.length === 0) {
+    warn(`${template.name}: GPX has no usable track or waypoints — skipping`);
+    return null;
+  }
+
+  if (CI) {
+    ok(`${template.name}: distributing ${count} checkpoints along ${trackPoints.length}-pt track`);
+    return distributeEvenly(trackPoints, count);
+  }
+
+  const { strategy } = await prompts({
+    type: 'select', name: 'strategy',
+    message: `No matching waypoints for ${template.name} — choose strategy:`,
+    choices: [
+      { title: `Distribute ${count} checkpoints evenly along route`, value: 'distribute' },
+      { title: 'Keep existing checkpoint coordinates',               value: 'keep' }
+    ]
+  });
+  if (strategy === 'distribute') {
+    const coords = distributeEvenly(trackPoints, count);
+    ok(`${template.name}: distributed ${count} checkpoints`);
+    coords.forEach(c => info(`CP${c.number}: ${c.location}`));
+    return coords;
+  }
+  return null;
 }
 
 // ─── Step 3: Compare ─────────────────────────────────────────────────────────
@@ -255,7 +385,46 @@ async function main() {
   }
 
   // TODO: Steps 4–7
-  console.log('\n' + chalk.yellow('  (Steps 4–7 not yet implemented)'));
+  // Step 4: GPX route check
+  header(4, 7, 'GPX route check...');
+
+  const gpxUpdates = new Map();
+  for (const { config: race, template } of fetched) {
+    const coords = await processGPX(race, template);
+    gpxUpdates.set(race.id, coords);
+  }
+
+  // Step 5: Prepare proposed changes (merge TRAQ + GPX)
+  header(5, 7, 'Preparing proposed changes...');
+
+  const proposedTemplates = fetched.map(({ config: race, template, traqData }) => {
+    const updated   = JSON.parse(JSON.stringify(template));
+    const changes   = changeMap.get(race.id);
+    const gpxCoords = gpxUpdates.get(race.id);
+
+    for (const c of changes) {
+      if (c.field === 'metadata.baseLocation') {
+        updated.metadata.baseLocation = c.new;
+      } else if (c.field === 'distances') {
+        updated.distances = c.new;
+      } else {
+        updated[c.field] = c.new;
+      }
+    }
+
+    if (gpxCoords) {
+      for (const coord of gpxCoords) {
+        const cp = updated.checkpoints.find(c => c.number === coord.number);
+        if (cp) cp.location = coord.location;
+      }
+    }
+
+    updated.lastSynced = new Date().toISOString();
+    return { race, template, updated, changes, gpxCoords };
+  });
+
+  // TODO: Steps 6–7
+  console.log('\n' + chalk.yellow('  (Steps 6–7 not yet implemented)'));
 }
 
 main().catch(err => {
