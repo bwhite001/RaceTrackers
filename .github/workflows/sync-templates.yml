@@ -1,0 +1,41 @@
+name: Sync Race Templates
+
+on:
+  schedule:
+    # 6am AEST (UTC+10) on 1 January each year
+    - cron: '0 20 31 12 *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run (preview changes without writing)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run template sync
+        run: |
+          FLAGS="--ci"
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            FLAGS="--ci --dry-run"
+          fi
+          node scripts/sync-templates.js $FLAGS
