@@ -124,6 +124,37 @@ function normaliseTime(raw) {
   return `${m[1].padStart(2, '0')}:${m[2]}:${m[3] || '00'}`;
 }
 
+// ─── Step 3: Compare ─────────────────────────────────────────────────────────
+
+function compareTemplateToTRAQ(template, traqData) {
+  const changes = [];
+
+  const scalarFields = [
+    { key: 'date',                  traqKey: 'date' },
+    { key: 'defaultStartTime',      traqKey: 'startTime' },
+    { key: 'metadata.baseLocation', traqKey: 'location' }
+  ];
+
+  for (const { key, traqKey } of scalarFields) {
+    const parts   = key.split('.');
+    const current = parts.length === 2 ? template[parts[0]][parts[1]] : template[key];
+    const incoming = traqData[traqKey];
+    if (incoming !== null && incoming !== undefined && incoming !== current) {
+      changes.push({ field: key, old: current, new: incoming });
+    }
+  }
+
+  if (traqData.distances.length > 0) {
+    const currentJson = JSON.stringify(template.distances);
+    const newJson     = JSON.stringify(traqData.distances);
+    if (currentJson !== newJson) {
+      changes.push({ field: 'distances', old: template.distances, new: traqData.distances });
+    }
+  }
+
+  return changes;
+}
+
 // ─── Main ─────────────────────────────────────────────────────────────────────
 
 async function main() {
@@ -191,7 +222,40 @@ async function main() {
   }
 
   // TODO: Steps 3–7
-  console.log('\n' + chalk.yellow('  (Steps 3–7 not yet implemented)'));
+  // Step 3: Compare data
+  header(3, 7, 'Comparing data...');
+
+  const changeMap  = new Map();
+  let totalChanged = 0;
+
+  for (const { config: race, template, traqData } of fetched) {
+    const changes = compareTemplateToTRAQ(template, traqData);
+    changeMap.set(race.id, changes);
+
+    if (changes.length > 0) {
+      totalChanged++;
+      ok(`${template.name} — ${chalk.yellow(changes.length + ' change(s) detected')}`);
+      for (const c of changes) {
+        const oldVal = typeof c.old === 'object' ? JSON.stringify(c.old) : c.old;
+        const newVal = typeof c.new === 'object' ? JSON.stringify(c.new) : c.new;
+        info(`${chalk.red(String(oldVal ?? '(none)'))} → ${chalk.green(String(newVal))}`);
+      }
+    } else {
+      ok(`${template.name} — no changes`);
+    }
+  }
+
+  console.log('\n' + chalk.bold('─'.repeat(48)));
+  console.log(chalk.bold(`  SUMMARY: ${totalChanged} of ${fetched.length} templates have updates`));
+  console.log(chalk.bold('─'.repeat(48)));
+
+  if (totalChanged === 0) {
+    console.log(chalk.green('\n  All templates are up to date. Nothing to do.'));
+    process.exit(0);
+  }
+
+  // TODO: Steps 4–7
+  console.log('\n' + chalk.yellow('  (Steps 4–7 not yet implemented)'));
 }
 
 main().catch(err => {
