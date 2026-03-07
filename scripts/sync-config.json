@@ -1,0 +1,64 @@
+{
+  "races": [
+    {
+      "id": "brisbane-trail-marathon",
+      "templateFile": "src/data/templates/brisbane-trail-marathon.json",
+      "gpxFile": "src/data/templates/gpx/brisbane-trail-marathon.gpx",
+      "gpxDownloadUrl": "",
+      "traqUrl": "https://www.traq.org.au/brisbane-trail-marathon/",
+      "alltrailsUrl": "https://www.alltrails.com/trail/australia/queensland/brisbane-trail-marathon",
+      "checkpointCount": 3,
+      "selectors": {
+        "date": ".tribe-events-schedule time",
+        "startTime": ".tribe-events-schedule abbr",
+        "location": ".tribe-venue",
+        "distancesTable": ".woocommerce-product-attributes"
+      }
+    },
+    {
+      "id": "mt-glorious-mountain-trail",
+      "templateFile": "src/data/templates/mt-glorious-mountain-trail.json",
+      "gpxFile": "src/data/templates/gpx/mt-glorious-mountain-trail.gpx",
+      "gpxDownloadUrl": "",
+      "traqUrl": "https://www.traq.org.au/mount-glorious-mountain-trails/",
+      "alltrailsUrl": "",
+      "checkpointCount": 4,
+      "selectors": {
+        "date": ".tribe-events-schedule time",
+        "startTime": ".tribe-events-schedule abbr",
+        "location": ".tribe-venue",
+        "distancesTable": ".woocommerce-product-attributes"
+      }
+    },
+    {
+      "id": "pinnacles-classic",
+      "templateFile": "src/data/templates/pinnacles-classic.json",
+      "gpxFile": "src/data/templates/gpx/pinnacles-classic.gpx",
+      "gpxDownloadUrl": "",
+      "traqUrl": "https://www.traq.org.au/pinnacles-classic/",
+      "alltrailsUrl": "",
+      "checkpointCount": 3,
+      "selectors": {
+        "date": ".tribe-events-schedule time",
+        "startTime": ".tribe-events-schedule abbr",
+        "location": ".tribe-venue",
+        "distancesTable": ".woocommerce-product-attributes"
+      }
+    },
+    {
+      "id": "lake-manchester-trail",
+      "templateFile": "src/data/templates/lake-manchester-trail.json",
+      "gpxFile": "src/data/templates/gpx/lake-manchester-trail.gpx",
+      "gpxDownloadUrl": "",
+      "traqUrl": "https://www.traq.org.au/lake-manchester-trails/",
+      "alltrailsUrl": "",
+      "checkpointCount": 3,
+      "selectors": {
+        "date": ".tribe-events-schedule time",
+        "startTime": ".tribe-events-schedule abbr",
+        "location": ".tribe-venue",
+        "distancesTable": ".woocommerce-product-attributes"
+      }
+    }
+  ]
+}
