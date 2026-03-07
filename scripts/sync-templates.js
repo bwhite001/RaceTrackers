@@ -18,6 +18,7 @@ import chalk from 'chalk';
 import prompts from 'prompts';
 import * as cheerio from 'cheerio';
 import { XMLParser } from 'fast-xml-parser';
+import { execSync } from 'child_process';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -285,6 +286,63 @@ function compareTemplateToTRAQ(template, traqData) {
   return changes;
 }
 
+// ─── Step 7: Write + commit ───────────────────────────────────────────────────
+
+async function writeTemplates(proposedTemplates) {
+  for (const { race, updated } of proposedTemplates) {
+    const fullPath = path.join(ROOT, race.templateFile);
+    await fs.writeFile(fullPath, JSON.stringify(updated, null, 2) + '\n');
+    ok(`${race.templateFile} written`);
+  }
+  for (const { race, updated } of proposedTemplates) {
+    const reloaded = JSON.parse(await fs.readFile(path.join(ROOT, race.templateFile), 'utf-8'));
+    if (reloaded.id !== updated.id) throw new Error(`Validation failed for ${race.id}`);
+  }
+  ok('All template files validated');
+}
+
+function buildCommitMessage(proposedTemplates, today) {
+  const lines = proposedTemplates
+    .filter(({ changes, gpxCoords }) => changes.length > 0 || (gpxCoords?.length > 0))
+    .map(({ race, changes, gpxCoords }) => {
+      const parts = changes.map(c => {
+        const val = typeof c.new === 'object' ? JSON.stringify(c.new) : c.new;
+        return `${c.field} → ${val}`;
+      });
+      if (gpxCoords?.length > 0) parts.push(`${gpxCoords.length} CP coords updated`);
+      return `  - ${race.id}: ${parts.join(', ')}`;
+    });
+
+  const syncTime = new Date().toLocaleString('en-AU', { timeZone: 'Australia/Brisbane' });
+
+  return [
+    `chore: update race templates (${today})`,
+    '',
+    ...lines,
+    '',
+    'Data sources:',
+    '  - TRAQ website: https://www.traq.org.au/',
+    `  - Synced: ${syncTime} AEST`,
+    '',
+    'Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>'
+  ].join('\n');
+}
+
+async function bumpPatchVersion() {
+  const pkgPath = path.join(ROOT, 'package.json');
+  const pkg     = JSON.parse(await fs.readFile(pkgPath, 'utf-8'));
+  const parts   = pkg.version.split('.').map(Number);
+  parts[2]     += 1;
+  pkg.version   = parts.join('.');
+  await fs.writeFile(pkgPath, JSON.stringify(pkg, null, 2) + '\n');
+  ok(`Version bumped to ${pkg.version}`);
+  return pkg.version;
+}
+
+function gitExec(cmd) {
+  execSync(cmd, { cwd: ROOT, stdio: 'pipe' });
+}
+
 // ─── Step 6: Diff display ────────────────────────────────────────────────────
 
 function formatDiff(proposedTemplates) {
@@ -486,7 +544,39 @@ async function main() {
   }
 
   // TODO: Step 7
-  console.log('\n' + chalk.yellow('  (Step 7 not yet implemented)'));
+  // Step 7: Write and commit
+  header(7, 7, 'Writing templates and committing...');
+
+  await writeTemplates(proposedTemplates);
+
+  const today     = new Date().toISOString().slice(0, 10);
+  const commitMsg = buildCommitMessage(proposedTemplates, today);
+
+  if (CI) {
+    const newVersion = await bumpPatchVersion();
+    const tag        = `v${newVersion}`;
+
+    gitExec('git config user.email "github-actions[bot]@users.noreply.github.com"');
+    gitExec('git config user.name "github-actions[bot]"');
+    gitExec('git add src/data/templates/ package.json');
+    gitExec(`git commit -m ${JSON.stringify(commitMsg)}`);
+    gitExec(`git tag -a ${tag} -m "Template sync ${today}"`);
+    gitExec('git push origin main --follow-tags');
+
+    ok(`Tagged ${tag} and pushed to main`);
+  } else {
+    gitExec('git add src/data/templates/');
+    gitExec(`git commit -m ${JSON.stringify(commitMsg)}`);
+  }
+
+  console.log(chalk.green.bold('\n  ✓ Done! Templates updated and committed.'));
+
+  if (!CI) {
+    console.log(chalk.bold('\n  Next steps:'));
+    console.log('  1. Review: ' + chalk.cyan('git diff HEAD~1'));
+    console.log('  2. Push:   ' + chalk.cyan('git push origin main'));
+    console.log('  3. Vercel auto-deploys within 2 minutes\n');
+  }
 }
 
 main().catch(err => {
