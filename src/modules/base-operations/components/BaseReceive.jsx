@@ -25,6 +25,7 @@ import { issueCounts } from '../services/records';
 import { crewPillByCheckpoint } from '../services/crews';
 import { checkpointTally } from '../services/tally';
 import { outRecords } from '../services/statusValidation';
+import FileBackupBanner from './FileBackupBanner';
 
 const MAX_BLOCKS = 48;
 const MAX_DIGITS = 5;
@@ -566,6 +567,8 @@ const BaseReceive = forwardRef((_props, ref) => {
   return (
     <div className="max-w-[1280px] w-full mx-auto p-3 flex flex-wrap gap-3 items-start" data-screenshot-target>
       <section aria-labelledby="rxhd" className="flex-[999_1_480px] min-w-0 flex flex-col gap-3">
+        {/* Never mid-call: a correction is a call too */}
+        <FileBackupBanner inCall={rx.step === 'rx' || !!rx.corr} now={new Date(now).getTime()} />
         {rx.step === 'idle' && (
           <div className="bg-white dark:bg-gray-800 border border-vk-border dark:border-gray-700 rounded-card p-3 flex flex-col gap-2.5">
             <div className="flex items-center gap-3">

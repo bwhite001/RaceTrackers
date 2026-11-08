@@ -22,7 +22,7 @@ vi.mock('../../src/services/backup/fileBackup.js', async (importOriginal) => ({
 }));
 
 const raceId = 803;
-const FILE = 'race-backup-Backup-Race-2026-11-08.json';
+const FILE = 'race-backup-Backup-Race-2026-11-08-race803.json';
 const fileData = (folder) => JSON.parse(folder.files[FILE]).data;
 const tick = (ms) => act(() => vi.advanceTimersByTimeAsync(ms));
 // waitFor polls with setTimeout, which is faked here; IndexedDB (fake-indexeddb) runs on setImmediate
@@ -37,7 +37,7 @@ describe('automatic file backup', () => {
   let folder;
   beforeEach(async () => {
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] });
-    await Promise.all(['races', 'radio_calls', 'settings'].map(t => db[t].clear()));
+    await Promise.all(['races', 'radio_calls', 'settings', 'audit_log', 'withdrawal_records'].map(t => db[t].clear()));
     await backupDb.kv.clear();
     saved.folder = null;
     await db.races.put({ id: raceId, name: 'Backup Race', date: '2026-11-08', startTime: '06:30', minRunner: 1, maxRunner: 20 });
@@ -128,9 +128,117 @@ describe('automatic file backup', () => {
     expect(fileData(folder).radioCalls).toHaveLength(1);
   });
 
+  const addCall = (cp = 1) => act(() => db.radio_calls.add({ raceId, checkpointNumber: cp, receivedAt: '2026-11-07T21:30:00.000Z', undoneAt: null }));
+  const gone = () => new DOMException('The folder is gone', 'NotFoundError');
+
+  it('the minute retry only checks permission — it never asks', async () => {
+    folder.permission = 'prompt';
+    await saveBackupFolder(folder);
+    const { result } = renderHook(() => useAutoFileBackup(raceId));
+    await waitFor(() => expect(result.current.status).toBe('paused'));
+    await addCall();
+    await tick(3 * 60000);
+    expect(folder.requests).toBe(0);
+    expect(result.current.status).toBe('paused');
+    expect(result.current.cause).toBe('permission');
+    await act(() => result.current.resume()); // the Allow tap
+    expect(folder.requests).toBe(1);
+    expect(result.current.status).toBe('ok');
+  });
+
+  it('the banner comes about a minute after the first failure (the second try)', async () => {
+    folder.failAlways = gone();
+    const { result } = renderHook(() => useAutoFileBackup(raceId));
+    await act(() => result.current.chooseFolder());
+    expect(result.current.failures).toBe(1);
+    expect(result.current.cause).toBe('missing');
+    expect(result.current.bannerDue(Date.now())).toBe(false);
+    await tick(59000);
+    expect(result.current.bannerDue(Date.now())).toBe(false);
+    await tick(1000);
+    await waitFor(() => expect(result.current.failures).toBe(2));
+    expect(result.current.bannerDue(Date.now())).toBe(true);
+  });
+
+  it('counts calls and other changes not yet in the file', async () => {
+    folder.failAlways = gone();
+    const { result } = renderHook(() => useAutoFileBackup(raceId));
+    await act(() => result.current.chooseFolder());
+    await addCall();
+    await act(() => db.withdrawal_records.add({ raceId, runnerNumber: 5, checkpoint: 1, withdrawalTime: '2026-11-07T21:35:00.000Z', reversedAt: null }));
+    await waitFor(() => expect(result.current.changes).toEqual({ calls: 1, other: 1 }));
+    expect(result.current.unsavedSince).toBeGreaterThan(0);
+    folder.failAlways = null;
+    await act(() => result.current.backupNow());
+    expect(result.current.changes).toEqual({ calls: 0, other: 0 });
+    expect(result.current.unsavedSince).toBeNull();
+  });
+
+  it('a download counts as a backup, but the chip stays gold while the file is broken', async () => {
+    URL.createObjectURL = vi.fn(() => 'blob:x');
+    URL.revokeObjectURL = vi.fn();
+    folder.failAlways = gone();
+    const { result } = renderHook(() => useAutoFileBackup(raceId));
+    await act(() => result.current.chooseFolder());
+    await addCall();
+    await tick(60000);
+    await waitFor(() => expect(result.current.bannerDue(Date.now())).toBe(true));
+    await act(() => result.current.downloadNow());
+    expect(result.current.lastKind).toBe('download');
+    expect(result.current.failing).toBe(true);
+    expect(result.current.changes).toEqual({ calls: 0, other: 0 });
+    expect(result.current.bannerDue(Date.now())).toBe(false);
+    await tick(2 * 60000); // retries keep failing: no banner while nothing new is at risk
+    expect(result.current.bannerDue(Date.now())).toBe(false);
+    await addCall(2);
+    await tick(5 * 60000 + 1000);
+    expect(result.current.bannerDue(Date.now())).toBe(true);
+  });
+
+  it('the audit log records only failing and working again', async () => {
+    folder.failAlways = gone();
+    const { result } = renderHook(() => useAutoFileBackup(raceId));
+    await act(() => result.current.chooseFolder());
+    await tick(3 * 60000);
+    folder.failAlways = null;
+    await tick(60000);
+    await waitFor(() => expect(result.current.status).toBe('ok'));
+    const log = await db.audit_log.where('raceId').equals(raceId).toArray();
+    expect(log.map(r => r.action)).toEqual(['backup-failed', 'backup-recovered']);
+    expect(log.every(r => r.entityType === 'file_backup')).toBe(true);
+  });
+
+  it('hide for 15 minutes, then the banner is back; the chip stays gold', async () => {
+    folder.failAlways = gone();
+    const { result } = renderHook(() => useAutoFileBackup(raceId));
+    await act(() => result.current.chooseFolder());
+    await tick(60000);
+    await waitFor(() => expect(result.current.bannerDue(Date.now())).toBe(true));
+    act(() => result.current.hide());
+    expect(result.current.bannerDue(Date.now())).toBe(false);
+    expect(result.current.failing).toBe(true);
+    await tick(15 * 60000);
+    expect(result.current.bannerDue(Date.now())).toBe(true);
+  });
+
+  it('a race number stored as text still backs up', async () => {
+    const { result } = renderHook(() => useAutoFileBackup(String(raceId)));
+    await act(() => result.current.chooseFolder());
+    expect(result.current.status).toBe('ok');
+    expect(fileData(folder).races[0].id).toBe(raceId);
+  });
+
+  it('cancelling the folder picker is quiet', async () => {
+    window.showDirectoryPicker = vi.fn().mockRejectedValue(new DOMException('The user aborted a request.', 'AbortError'));
+    const { result } = renderHook(() => useAutoFileBackup(raceId));
+    await act(() => result.current.chooseFolder());
+    expect(result.current.status).toBe('off');
+    expect(result.current.error).toBeNull();
+  });
+
   it('hidden when the browser has no folder access', () => {
     delete window.showDirectoryPicker;
-    const { container } = render(<FileBackupStatus raceId={1} />);
+    const { container } = render(<FileBackupStatus backup={{ supported: false }} />);
     expect(container).toBeEmptyDOMElement();
   });
 });

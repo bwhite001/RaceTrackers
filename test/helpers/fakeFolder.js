@@ -11,11 +11,13 @@ export function fakeFolder({ fail = null, permission = 'granted' } = {}) {
     maxOpen: 0,
     delay: 0,
     async queryPermission() { return this.permission; },
-    async requestPermission() { this.permission = 'granted'; return 'granted'; },
+    requests: 0,
+    async requestPermission() { this.requests += 1; this.permission = 'granted'; return 'granted'; },
     async getFileHandle(name) {
       const folder = this;
       return {
         async createWritable() {
+          if (folder.failAlways) throw folder.failAlways;
           if (folder.fail) { const e = folder.fail; folder.fail = null; throw e; }
           folder.writes += 1;
           folder.open += 1;

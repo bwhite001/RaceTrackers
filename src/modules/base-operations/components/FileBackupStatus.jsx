@@ -6,7 +6,6 @@ import { Button } from '../../../design-system/components';
 import { BottomSheet } from '../../../design-system/components/VK';
 import { hhmm } from '../../../services/blocks.js';
 import TimeUtils from '../../../services/timeUtils.js';
-import { useAutoFileBackup } from '../hooks/useAutoFileBackup.js';
 
 const IDLE_CHOICES = [10, 30, 60, 120];
 
@@ -15,16 +14,16 @@ const CHIP = {
   ok: 'bg-white/10 text-white',
   pending: 'bg-white/10 text-white',
   paused: 'bg-vk-gold text-vk-ink',
-  error: 'bg-vk-red text-white',
+  error: 'bg-vk-gold text-vk-ink', // a failed backup loses no data — attention, not alarm
 };
 
 /**
  * Base header chip for the automatic file backup (the race's second copy).
  * Hidden where the browser can't write to a folder (phones, Firefox, Safari):
- * the Import / Export backup still works there.
+ * the Import / Export backup still works there. `backup` is useAutoFileBackup's state,
+ * shared with the Receive banner.
  */
-const FileBackupStatus = ({ raceId }) => {
-  const b = useAutoFileBackup(raceId);
+const FileBackupStatus = ({ backup: b }) => {
   const [open, setOpen] = useState(false);
   const say = useKeyboardStore(st => st.say);
   // Alt+K (WICEN2 Backup): back up now, from anywhere on Base
@@ -43,15 +42,17 @@ const FileBackupStatus = ({ raceId }) => {
     window.addEventListener('racetracker:backup-now', onKey);
     return () => window.removeEventListener('racetracker:backup-now', onKey);
   }, [say]);
-  if (!b.supported) return null;
+  if (!b?.supported) return null;
 
-  const label = {
+  const statusLabel = {
     off: 'File backup off',
     ok: b.lastAt ? `Backed up ${hhmm(b.lastAt)}` : 'File backup on',
     pending: 'Backup due',
     paused: 'Backup paused — tap to allow',
     error: 'Backup failed',
   }[b.status];
+  // A copy saved through downloads counts as a backup — but the file is still broken, so it stays gold
+  const label = b.failing && b.lastKind === 'download' && b.lastAt ? `Last backup ${hhmm(b.lastAt)} (downloaded)` : statusLabel;
   // Allowing folder access again needs a tap — do it straight from the chip
   const onChip = () => (b.status === 'paused' ? b.resume() : setOpen(true));
 

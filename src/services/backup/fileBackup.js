@@ -46,3 +46,21 @@ export async function writeBackup(handle, raceId) {
   await out.close();
   return { fileName, at: TimeUtils.getCurrentTimestamp(), bytes: text.length };
 }
+
+/**
+ * The same backup through the browser's downloads — base's fallback while the folder
+ * isn't working. (Not when the disk is full: the download needs the same disk.)
+ */
+export async function downloadBackup(raceId) {
+  const pkg = await ExportService.exportRace(raceId);
+  const fileName = backupFileName(pkg.data.races[0]);
+  const url = URL.createObjectURL(new Blob([JSON.stringify(pkg)], { type: 'application/json' }));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = fileName;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+  return { fileName, at: TimeUtils.getCurrentTimestamp() };
+}
