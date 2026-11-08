@@ -49,6 +49,7 @@ const SECTION_MAP = {
   'base lists who is missing at a checkpoint and who is out':            'wicen2',
   'base records a stopwatch finish, one time per runner':                'wicen2',
   'Records fits the tablet with 150 numbers at one checkpoint':          'base-records',
+  'base sees the backup has stopped, keeps working, and fixes it':       'import-export',
   'callout sheet tab shows runners who passed but not called in':        'checkpoint',
   'pending count badge decrements when runner is called in':             'checkpoint',
   'home page landing shows the race management module card':             'navigation',
@@ -204,7 +205,7 @@ const CHAPTERS = [
   { key: 'wicen2',        title: 'Coming from WICEN2', intro: 'Base works from the keyboard the way WICEN2 did: type the checkpoint, the time and each number, pressing Enter after each, then Alt+U. The same Alt keys reach the same jobs, and a key whose job has moved says where it went. Hold Alt to see each button\'s key; Alt+H lists them all and prints a keyboard card for the base table.' },
   { key: 'help-tours',    title: 'Guided Tours', intro: 'Each screen has a short click-through tour. The home tour runs on your first visit, and every tour can be replayed from Help.' },
   { key: 'leaderboard',   title: 'Race Leaderboard',           intro: 'View live race standings grouped by gender, wave, or overall. Switch between grouping modes and track leaders as finishers are recorded.' },
-  { key: 'import-export', title: 'Importing & Exporting Data', intro: 'Transfer race configurations and results between devices. Export from the base station header or race management page; import to restore a race.' },
+  { key: 'import-export', title: 'Importing & Exporting Data', intro: 'Transfer race configurations and results between devices. Export from the base station header or race management page; import to restore a race.', notes: 'file-backup.md' },
   { key: 'navigation',    title: 'Navigating the App',         intro: 'How to move between modules, what to expect on the home screen, and how the app protects active operations from accidental navigation.' },
   { key: 'settings',      title: 'Settings',                   intro: 'Personalise the app. Toggle dark mode and understand how preferences are saved.' },
   { key: 'simulation',    title: 'Complete Race Walkthrough',  intro: 'A full end-to-end race simulation: race director creates the race, checkpoint volunteers mark off runners, and the base station records finish times and statuses.' },
@@ -260,6 +261,16 @@ const RADIO_CHAPTER = {
   title: 'Radio Procedure (WICEN)',
   intro: 'What to say on air. The app never shows radio wording — use these notes alongside the Callout sheet, Read-out and base Receive screens.',
 };
+
+/** A chapter's hand-written notes (docs/guides/<file>), from its first "## …". Missing → fail loudly. */
+function chapterNotes(ch) {
+  if (!ch.notes) return '';
+  const file = path.join(ROOT, 'docs', 'guides', ch.notes);
+  if (!fs.existsSync(file)) throw new Error(`Missing ${path.relative(ROOT, file)} - the ${ch.title} chapter notes are built from it`);
+  const md = fs.readFileSync(file, 'utf8');
+  const i = md.indexOf('\n## ');
+  return i >= 0 ? md.slice(i + 1).trim() : '';
+}
 
 /** Sections from "## …" onward of radio-procedure.md (drops its own title and preamble). */
 function radioProcedureMarkdown() {
@@ -408,6 +419,8 @@ function main() {
     if (!items.length) continue;
     mdLines.push(`## ${ch.title}`, '', ch.intro, '');
     if (ch.key === 'wicen2') mdLines.push(wicen2Reference().md);
+    const notes = chapterNotes(ch);
+    if (notes) mdLines.push(notes.replace(/^## /gm, '### '), '');
     for (const test of items) {
       mdLines.push(`### ${capitalize(test.title)}`, '', unescapeHtml(test.description), '');
       for (const { path, label } of test.screenshotPaths) {
@@ -431,6 +444,8 @@ function main() {
     if (!items.length) continue;
     let block = `<div id="${ch.key}">\n<h2>${ch.title}</h2>\n<p class="chapter-intro">${ch.intro}</p>\n`;
     if (ch.key === 'wicen2') block += `${wicen2Reference().html}\n`;
+    const notes = chapterNotes(ch);
+    if (notes) block += `<section class="task radio">\n${radioProcedureHtml(notes)}\n</section>\n`;
     for (const test of items) {
       const desc = escapeHtml(unescapeHtml(test.description));
       block += `<section class="task">\n<h3>${capitalize(test.title)}</h3>\n<p class="description">${desc}</p>\n<div class="steps">\n`;
