@@ -196,6 +196,17 @@ export class ImportService {
 
     const { data } = exportPackage;
 
+    // A file whose rows belong to another race than the one it restores is refused
+    // outright: a half-restored base is worse than none
+    if (data.races?.length) {
+      const ids = new Set(data.races.map(r => String(r.id)));
+      for (const [key] of RACE_TABLES) {
+        if ((data[key] ?? []).some(row => !ids.has(String(row.raceId)))) {
+          throw new Error('This file has records from a different race in it, so nothing was restored. Use a backup saved by RaceTracker for this race.');
+        }
+      }
+    }
+
     // Detect conflicts
     const conflicts = await this.detectConflicts(data);
 
