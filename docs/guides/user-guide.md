@@ -460,21 +460,17 @@ When a checkpoint volunteer marks a runner as called in, the pending count badge
 
 ![Navigate directly to the transfer route](assets/navigates-to-transfer-view-and-shows-send-and-receive-tabs-step-01.jpg)
 
-**Transfer view — click Transfer Data button**
-
-![Transfer view — click Transfer Data button](assets/navigates-to-transfer-view-and-shows-send-and-receive-tabs-step-02.jpg)
-
 **Transfer view — Send and Receive tabs visible**
 
-![Transfer view — Send and Receive tabs visible](assets/navigates-to-transfer-view-and-shows-send-and-receive-tabs-step-03.jpg)
+![Transfer view — Send and Receive tabs visible](assets/navigates-to-transfer-view-and-shows-send-and-receive-tabs-step-02.jpg)
 
 **Transfer view — Send tab is active by default**
 
-![Transfer view — Send tab is active by default](assets/navigates-to-transfer-view-and-shows-send-and-receive-tabs-step-04.jpg)
+![Transfer view — Send tab is active by default](assets/navigates-to-transfer-view-and-shows-send-and-receive-tabs-step-03.jpg)
 
 **Transfer view — scope options are visible**
 
-![Transfer view — scope options are visible](assets/navigates-to-transfer-view-and-shows-send-and-receive-tabs-step-05.jpg)
+![Transfer view — scope options are visible](assets/navigates-to-transfer-view-and-shows-send-and-receive-tabs-step-04.jpg)
 
 ### Shows empty state warning when no runners are marked off
 
@@ -964,30 +960,6 @@ Take a Scores Checkpoint call one checkpoint at a time: pick who is calling, tak
 
 Base keeps the race-wide out list. Mark runners DNF or DNS in bulk by typing or pasting numbers, check the warnings, and clear anyone who is back in. The Overview shows who is on course, overdue alerts, checkpoint progress and the current leaders.
 
-### Overdue waits for the checkpoint to report
-
-
-
-**Overview — CP2 is only behind on calls: gold note, no red alert**
-
-![Overview — CP2 is only behind on calls: gold note, no red alert](assets/overdue-waits-for-the-checkpoint-to-report-step-01.jpg)
-
-**CP2 calls in up to now without those runners — now they are overdue**
-
-![CP2 calls in up to now without those runners — now they are overdue](assets/overdue-waits-for-the-checkpoint-to-report-step-02.jpg)
-
-### On course count matches report
-
-
-
-**Overview — On course tile with "not seen yet"**
-
-![Overview — On course tile with "not seen yet"](assets/on-course-count-matches-report-step-01.jpg)
-
-**Reports — Still on course shows the same numbers**
-
-![Reports — Still on course shows the same numbers](assets/on-course-count-matches-report-step-02.jpg)
-
 ### Base marks a pasted list DNF with checks, clears one and undoes
 
 
@@ -1027,6 +999,30 @@ Base keeps the race-wide out list. Mark runners DNF or DNS in bulk by typing or 
 **Current leaders — furthest along first, gold badge for #1**
 
 ![Current leaders — furthest along first, gold badge for #1](assets/base-overview-shows-tiles-checkpoint-progress-and-current-leaders-step-02.jpg)
+
+### Overdue waits for the checkpoint to report
+
+
+
+**Overview — CP2 is only behind on calls: gold note, no red alert**
+
+![Overview — CP2 is only behind on calls: gold note, no red alert](assets/overdue-waits-for-the-checkpoint-to-report-step-01.jpg)
+
+**CP2 calls in up to now without those runners — now they are overdue**
+
+![CP2 calls in up to now without those runners — now they are overdue](assets/overdue-waits-for-the-checkpoint-to-report-step-02.jpg)
+
+### On course count matches report
+
+
+
+**Overview — On course tile with "not seen yet"**
+
+![Overview — On course tile with "not seen yet"](assets/on-course-count-matches-report-step-01.jpg)
+
+**Reports — Still on course shows the same numbers**
+
+![Reports — Still on course shows the same numbers](assets/on-course-count-matches-report-step-02.jpg)
 
 ### Rejected chips match receive and out list rows are not cut off
 
@@ -1128,18 +1124,6 @@ Base keeps the race-wide out list. Mark runners DNF or DNS in bulk by typing or 
 
 Overdue runners, who is still on course, times by checkpoint and the call log — each as CSV or print. Needs attention lists duplicates, out-of-order times, skipped checkpoints, sightings after DNF / DNS, unknown bibs and impossible pace; resolve each in place, with Undo.
 
-### Matrix keeps times for DNS runners
-
-
-
-**Mark 101 DNS (it was seen — flagged, applied anyway)**
-
-![Mark 101 DNS (it was seen — flagged, applied anyway)](assets/matrix-keeps-times-for-dns-runners-step-01.jpg)
-
-**Times by checkpoint — times kept, DNS in the Status column, CSV matches**
-
-![Times by checkpoint — times kept, DNS in the Status column, CSV matches](assets/matrix-keeps-times-for-dns-runners-step-02.jpg)
-
 ### Base resolves a duplicate and an out-of-order time until checks are clear
 
 
@@ -1179,6 +1163,18 @@ Overdue runners, who is still on course, times by checkpoint and the call log �
 **Call log — calls and numbers per checkpoint; CSV available**
 
 ![Call log — calls and numbers per checkpoint; CSV available](assets/base-reports-show-still-on-course-times-by-checkpoint-and-the-call-log-step-03.jpg)
+
+### Matrix keeps times for DNS runners
+
+
+
+**Mark 101 DNS (it was seen — flagged, applied anyway)**
+
+![Mark 101 DNS (it was seen — flagged, applied anyway)](assets/matrix-keeps-times-for-dns-runners-step-01.jpg)
+
+**Times by checkpoint — times kept, DNS in the Status column, CSV matches**
+
+![Times by checkpoint — times kept, DNS in the Status column, CSV matches](assets/matrix-keeps-times-for-dns-runners-step-02.jpg)
 
 ### Reports undo stays with its list and says what it undoes
 
@@ -1252,6 +1248,32 @@ Overdue runners, who is still on course, times by checkpoint and the call log �
 
 Transfer race configurations and results between devices. Export from the base station header or race management page; import to restore a race.
 
+### The file backup chip
+
+Base can keep a second copy of the whole race as a file in a folder you choose (Chrome or Edge on a laptop or desktop). Tap the chip in the base header, then **Choose folder…**. After a pause in entries (30 seconds unless you change it) the race is saved there, and at least every 5 minutes while entries keep coming.
+
+- **Backed up 09:05** — the file has everything up to then.
+- **Backup due** — new entries are waiting for the next save.
+- **Gold chip** — the file backup isn't working. Nothing is lost: every entry is still saved in the browser. Only the second copy has stopped. Base keeps trying every minute and on each new entry.
+- **Backup paused — tap to allow** — Chrome needs your OK again, usually after a restart. Tap the chip.
+- **Last backup 09:05 (downloaded)** — you saved a copy through Download backup now. The chip stays gold until the folder works again.
+
+### The gold banner on Receive
+
+If the backup still fails on the second try, or a change has gone 5 minutes without being saved to the file, a gold **File backup isn't working** banner appears at the top of Receive. It never appears during a call or a correction; it waits until you press Complete or Cancel. It shows when the last backup was and what has changed since, and the cause:
+
+- **Allow** — Chrome needs permission again. Tap it, then allow access.
+- **Choose the folder again** — the folder was moved, deleted or blocked. Pick it (or a new one).
+- **Try again** — after freeing space ("This device is out of space") or for any other cause.
+- **Download backup now** — saves a copy through the browser's downloads straight away. It counts as a backup: the banner stays away until 5 minutes of new changes build up. Not offered when the device is out of space, because the download needs the same disk.
+- **Hide for 15 min** — the banner comes back after 15 minutes if the backup still isn't working. The chip stays gold.
+
+After Allow, Choose the folder again or Try again, base saves straight away.
+
+### Restoring from the file
+
+On another device: Race management → Import race → Import configuration, and choose the backup file. A file with records from a different race is refused, and nothing is restored. If the device already holds another race whose record numbers clash, the restore is refused too, so import on a cleared device.
+
 ### Export modal opens from base station header
 
 The base station screen has an import/export button in the header. This test confirms that tapping it opens the data portability dialog where the operator can choose what to export.
@@ -1308,6 +1330,34 @@ After wiping all data from the app, this test uploads a previously exported race
 
 ![Import — a file that isn't JSON is refused with a plain message](assets/import-accepts-octet-stream-step-02.jpg)
 
+### Base sees the backup has stopped, keeps working, and fixes it
+
+
+
+**Backups going to a folder — the chip says Backed up**
+
+![Backups going to a folder — the chip says Backed up](assets/base-sees-the-backup-has-stopped-keeps-working-and-fixes-it-step-01.jpg)
+
+**The folder is deleted, CP1 calls in — the chip goes gold, no banner yet**
+
+![The folder is deleted, CP1 calls in — the chip goes gold, no banner yet](assets/base-sees-the-backup-has-stopped-keeps-working-and-fixes-it-step-02.jpg)
+
+**A minute later the second try fails — the gold banner says why and how to fix it**
+
+![A minute later the second try fails — the gold banner says why and how to fix it](assets/base-sees-the-backup-has-stopped-keeps-working-and-fixes-it-step-03.jpg)
+
+**During a call or a correction the banner waits**
+
+![During a call or a correction the banner waits](assets/base-sees-the-backup-has-stopped-keeps-working-and-fixes-it-step-04.jpg)
+
+**Download backup now — counts as a backup; the chip stays gold**
+
+![Download backup now — counts as a backup; the chip stays gold](assets/base-sees-the-backup-has-stopped-keeps-working-and-fixes-it-step-05.jpg)
+
+**Choose the folder again — the backup is working and the chip clears**
+
+![Choose the folder again — the backup is working and the chip clears](assets/base-sees-the-backup-has-stopped-keeps-working-and-fixes-it-step-06.jpg)
+
 ### Base backs the race up to a folder and a new device restores it
 
 
@@ -1340,13 +1390,17 @@ How to move between modules, what to expect on the home screen, and how the app 
 
 While a checkpoint volunteer is actively recording runners, the app should warn them if they try to navigate away — for example by tapping the back button or going to a different module. This prevents accidentally losing all their recorded data. This test triggers that navigation and confirms the warning appears.
 
+**Checkpoint view — navigate directly to /checkpoint/1**
+
+![Checkpoint view — navigate directly to /checkpoint/1](assets/shows-protection-modal-when-leaving-active-checkpoint-operation-step-01.jpg)
+
 **Attempt navigation away — go to home /**
 
-![Attempt navigation away — go to home /](assets/shows-protection-modal-when-leaving-active-checkpoint-operation-step-01.jpg)
+![Attempt navigation away — go to home /](assets/shows-protection-modal-when-leaving-active-checkpoint-operation-step-02.jpg)
 
 **Protection modal — operation warning or graceful fallback**
 
-![Protection modal — operation warning or graceful fallback](assets/shows-protection-modal-when-leaving-active-checkpoint-operation-step-02.jpg)
+![Protection modal — operation warning or graceful fallback](assets/shows-protection-modal-when-leaving-active-checkpoint-operation-step-03.jpg)
 
 ### Allows navigation after confirming exit from active operation
 
@@ -1412,6 +1466,14 @@ The Race Maintenance module card should always be visible on the home screen so 
 
 ![Scan race QR code opens the import screen](assets/home-shows-the-three-roles-the-current-race-and-scan-race-qr-code-step-03.jpg)
 
+### Footer names the club
+
+
+
+**Footer — "Ipswich & District Radio Club · VK4WIP"**
+
+![Footer — "Ipswich & District Radio Club · VK4WIP"](assets/footer-names-the-club-step-01.jpg)
+
 ### Sheets trap focus and close on Escape
 
 
@@ -1424,6 +1486,10 @@ The Race Maintenance module card should always be visible on the home screen so 
 
 
 
+**Mark off, Receive, DNF / DNS and Reports status lines use aria-live="polite"**
+
+![Mark off, Receive, DNF / DNS and Reports status lines use aria-live="polite"](assets/status-lines-are-polite-live-regions-step-01.jpg)
+
 ### Undo bar clears itself after about six seconds
 
 
@@ -1431,14 +1497,6 @@ The Race Maintenance module card should always be visible on the home screen so 
 **Unmark — Undo shows, then goes by itself**
 
 ![Unmark — Undo shows, then goes by itself](assets/undo-bar-clears-itself-after-about-six-seconds-step-01.jpg)
-
-### Footer names the club
-
-
-
-**Footer — "Ipswich & District Radio Club · VK4WIP"**
-
-![Footer — "Ipswich & District Radio Club · VK4WIP"](assets/footer-names-the-club-step-01.jpg)
 
 ## Settings
 
@@ -1536,22 +1594,6 @@ Changes made in settings should be saved and remembered. If dark mode is turned 
 
 ![Back — returns to Settings](assets/share-race-screen-offers-qr-download-email-and-copy-step-03.jpg)
 
-### Settings cancel undoes the theme preview
-
-
-
-**Pick Dark — the page previews it; Cancel puts Light back**
-
-![Pick Dark — the page previews it; Cancel puts Light back](assets/settings-cancel-undoes-the-theme-preview-step-01.jpg)
-
-### Settings persist after reload
-
-
-
-**Reload — still Dark**
-
-![Reload — still Dark](assets/settings-persist-after-reload-step-01.jpg)
-
 ### Locked buttons look locked
 
 
@@ -1607,6 +1649,22 @@ Changes made in settings should be saved and remembered. If dark mode is turned 
 **Base Receive in Sunlight**
 
 ![Base Receive in Sunlight](assets/sunlight-on-the-working-screens-step-04.jpg)
+
+### Settings cancel undoes the theme preview
+
+
+
+**Pick Dark — the page previews it; Cancel puts Light back**
+
+![Pick Dark — the page previews it; Cancel puts Light back](assets/settings-cancel-undoes-the-theme-preview-step-01.jpg)
+
+### Settings persist after reload
+
+
+
+**Reload — still Dark**
+
+![Reload — still Dark](assets/settings-persist-after-reload-step-01.jpg)
 
 ## Complete Race Walkthrough
 
@@ -1668,25 +1726,29 @@ How to operate two checkpoints at the same physical location — for example, an
 
 ![Checkpoint picker — linked pair shown as single card with link icon](assets/volunteer-operates-linked-turnaround-checkpoints-from-one-interface-step-03.jpg)
 
+**Select the linked pair — navigate to dual checkpoint view**
+
+![Select the linked pair — navigate to dual checkpoint view](assets/volunteer-operates-linked-turnaround-checkpoints-from-one-interface-step-04.jpg)
+
 **Dual view loads — CP tab switcher shows CP1 and CP4**
 
-![Dual view loads — CP tab switcher shows CP1 and CP4](assets/volunteer-operates-linked-turnaround-checkpoints-from-one-interface-step-04.jpg)
+![Dual view loads — CP tab switcher shows CP1 and CP4](assets/volunteer-operates-linked-turnaround-checkpoints-from-one-interface-step-05.jpg)
 
 **Mark runners 100 and 101 in CP1 (outbound) via quick entry**
 
-![Mark runners 100 and 101 in CP1 (outbound) via quick entry](assets/volunteer-operates-linked-turnaround-checkpoints-from-one-interface-step-05.jpg)
+![Mark runners 100 and 101 in CP1 (outbound) via quick entry](assets/volunteer-operates-linked-turnaround-checkpoints-from-one-interface-step-06.jpg)
 
 **Switch to CP4 tab — stars appear on runners 100 and 101**
 
-![Switch to CP4 tab — stars appear on runners 100 and 101](assets/volunteer-operates-linked-turnaround-checkpoints-from-one-interface-step-06.jpg)
+![Switch to CP4 tab — stars appear on runners 100 and 101](assets/volunteer-operates-linked-turnaround-checkpoints-from-one-interface-step-07.jpg)
 
 **Mark runner 100 in CP4 (return) via quick entry**
 
-![Mark runner 100 in CP4 (return) via quick entry](assets/volunteer-operates-linked-turnaround-checkpoints-from-one-interface-step-07.jpg)
+![Mark runner 100 in CP4 (return) via quick entry](assets/volunteer-operates-linked-turnaround-checkpoints-from-one-interface-step-08.jpg)
 
 **Overview tab — runner 100 shows Both, runner 101 shows CP1 Only**
 
-![Overview tab — runner 100 shows Both, runner 101 shows CP1 Only](assets/volunteer-operates-linked-turnaround-checkpoints-from-one-interface-step-08.jpg)
+![Overview tab — runner 100 shows Both, runner 101 shows CP1 Only](assets/volunteer-operates-linked-turnaround-checkpoints-from-one-interface-step-09.jpg)
 
 ## Checkpoint: Fixing Mistakes and Reading Out
 
