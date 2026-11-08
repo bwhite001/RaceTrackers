@@ -123,6 +123,17 @@ describe('full race backup', () => {
     expect([calls, finishes]).toSatisfy(([c, f]) => (c === 1 && f === 0) || (c === 2 && f === 1));
   });
 
+  it('refuses the whole restore when the file holds rows of a different race', async () => {
+    const pkg = await ExportService.exportRace(raceId);
+    pkg.data.radioCalls.push({ ...pkg.data.radioCalls[0], id: 9999, raceId: 802 });
+    const data = pkg.data;
+    await clearAll();
+    await expect(ImportService.importWithStrategy({ ...pkg, checksum: ExportService.generateChecksum(data) }, 'newer'))
+      .rejects.toThrow(/different race/i);
+    expect(await db.races.count()).toBe(0);
+    expect(await db.runners.count()).toBe(0);
+  });
+
   it('imports a 3.0.0 package without the new tables', async () => {
     const pkg = await ExportService.exportRace(raceId);
     const old = ['races', 'runners', 'checkpoints', 'checkpointRunners', 'baseStationRunners', 'deletedEntries',

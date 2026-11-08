@@ -18,8 +18,8 @@ describe('file backup', () => {
   it('writes the full race package under the race file name', async () => {
     const folder = fakeFolder();
     const r = await writeBackup(folder, raceId);
-    expect(r.fileName).toBe('race-backup-Mt-Glorious-Mountain-Trail-2026-11-08.json');
-    expect(backupFileName({ name: 'Mt Glorious Mountain Trail', date: '2026-11-08' })).toBe(r.fileName);
+    expect(r.fileName).toBe('race-backup-Mt-Glorious-Mountain-Trail-2026-11-08-race802.json');
+    expect(backupFileName({ id: 802, name: 'Mt Glorious Mountain Trail', date: '2026-11-08' })).toBe(r.fileName);
     expect(JSON.parse(folder.files[r.fileName]).data.radioCalls).toHaveLength(1);
     expect(r.bytes).toBe(folder.files[r.fileName].length);
     expect(r.at).toMatch(/^\d{4}-\d\d-\d\dT/);
@@ -32,6 +32,19 @@ describe('file backup', () => {
     const r = await writeBackup(folder, raceId);
     expect(Object.keys(folder.files)).toEqual([r.fileName]);
     expect(JSON.parse(folder.files[r.fileName]).data.radioCalls).toHaveLength(2);
+  });
+
+  it('two races with the same name and date get their own files', () => {
+    const race = { name: 'Mt Glorious Mountain Trail', date: '2026-11-08' };
+    expect(backupFileName({ ...race, id: 1 })).not.toBe(backupFileName({ ...race, id: 2 }));
+  });
+
+  it('leaves a backup file from before the race number was in the name', async () => {
+    const folder = fakeFolder();
+    folder.files['race-backup-Mt-Glorious-Mountain-Trail-2026-11-08.json'] = 'old';
+    await writeBackup(folder, raceId);
+    expect(folder.files['race-backup-Mt-Glorious-Mountain-Trail-2026-11-08.json']).toBe('old');
+    expect(Object.keys(folder.files)).toHaveLength(2);
   });
 
   it('failed write reports and retries', async () => {

@@ -17,7 +17,9 @@ backupDb.version(1).stores({ kv: 'key' });
 
 export const DEFAULT_IDLE_SECONDS = 30;
 
-export const backupFileName = (race) => `race-backup-${raceSlug(race?.name)}-${race?.date ?? 'undated'}.json`;
+/** One file per race. The race number keeps two races with the same name and date apart;
+ *  a file saved before it was in the name is left as it is. */
+export const backupFileName = (race) => `race-backup-${raceSlug(race?.name)}-${race?.date ?? 'undated'}-race${race?.id}.json`;
 
 const get = async (key) => (await backupDb.kv.get(key))?.value ?? null;
 const put = (key, value) => backupDb.kv.put({ key, value });
