@@ -38,6 +38,7 @@ const SECTION_MAP = {
   'wave name and time fields are editable and save':                     'setup',
   'an 11 km field seen only at CP4 is not missed at CP1 to CP3':          'setup',
   'base backs the race up to a folder and a new device restores it':      'import-export',
+  'base sees the backup has stopped, keeps working, and fixes it':       'import-export',
   'callout sheet tab shows runners who passed but not called in':        'checkpoint',
   'pending count badge decrements when runner is called in':             'checkpoint',
   'home page landing shows the race management module card':             'navigation',
@@ -189,7 +190,7 @@ const CHAPTERS = [
   { key: 'base-status',   title: 'Base Station: DNF, DNS and Overview', intro: 'Base keeps the race-wide out list. Mark runners DNF or DNS in bulk by typing or pasting numbers, check the warnings, and clear anyone who is back in. The Overview shows who is on course, overdue alerts, checkpoint progress and the current leaders.' },
   { key: 'base-reports',  title: 'Base Station: Reports and Data Checks', intro: 'Overdue runners, who is still on course, times by checkpoint and the call log — each as CSV or print. Needs attention lists duplicates, out-of-order times, skipped checkpoints, sightings after DNF / DNS, unknown bibs and impossible pace; resolve each in place, with Undo.' },
   { key: 'leaderboard',   title: 'Race Leaderboard',           intro: 'View live race standings grouped by gender, wave, or overall. Switch between grouping modes and track leaders as finishers are recorded.' },
-  { key: 'import-export', title: 'Importing & Exporting Data', intro: 'Transfer race configurations and results between devices. Export from the base station header or race management page; import to restore a race.' },
+  { key: 'import-export', title: 'Importing & Exporting Data', intro: 'Transfer race configurations and results between devices. Export from the base station header or race management page; import to restore a race.', notes: 'file-backup.md' },
   { key: 'navigation',    title: 'Navigating the App',         intro: 'How to move between modules, what to expect on the home screen, and how the app protects active operations from accidental navigation.' },
   { key: 'settings',      title: 'Settings',                   intro: 'Personalise the app. Toggle dark mode and understand how preferences are saved.' },
   { key: 'simulation',    title: 'Complete Race Walkthrough',  intro: 'A full end-to-end race simulation: race director creates the race, checkpoint volunteers mark off runners, and the base station records finish times and statuses.' },
@@ -207,6 +208,16 @@ const RADIO_CHAPTER = {
   title: 'Radio Procedure (WICEN)',
   intro: 'What to say on air. The app never shows radio wording — use these notes alongside the Callout sheet, Read-out and base Receive screens.',
 };
+
+/** A chapter's hand-written notes (docs/guides/<file>), from its first "## …". Missing → fail loudly. */
+function chapterNotes(ch) {
+  if (!ch.notes) return '';
+  const file = path.join(ROOT, 'docs', 'guides', ch.notes);
+  if (!fs.existsSync(file)) throw new Error(`Missing ${path.relative(ROOT, file)} - the ${ch.title} chapter notes are built from it`);
+  const md = fs.readFileSync(file, 'utf8');
+  const i = md.indexOf('\n## ');
+  return i >= 0 ? md.slice(i + 1).trim() : '';
+}
 
 /** Sections from "## …" onward of radio-procedure.md (drops its own title and preamble). */
 function radioProcedureMarkdown() {
@@ -354,6 +365,8 @@ function main() {
     const items = chapters[ch.key];
     if (!items.length) continue;
     mdLines.push(`## ${ch.title}`, '', ch.intro, '');
+    const notes = chapterNotes(ch);
+    if (notes) mdLines.push(notes.replace(/^## /gm, '### '), '');
     for (const test of items) {
       mdLines.push(`### ${capitalize(test.title)}`, '', unescapeHtml(test.description), '');
       for (const { path, label } of test.screenshotPaths) {
@@ -376,6 +389,8 @@ function main() {
     const items = chapters[ch.key];
     if (!items.length) continue;
     let block = `<div id="${ch.key}">\n<h2>${ch.title}</h2>\n<p class="chapter-intro">${ch.intro}</p>\n`;
+    const notes = chapterNotes(ch);
+    if (notes) block += `<section class="task radio">\n${radioProcedureHtml(notes)}\n</section>\n`;
     for (const test of items) {
       const desc = escapeHtml(unescapeHtml(test.description));
       block += `<section class="task">\n<h3>${capitalize(test.title)}</h3>\n<p class="description">${desc}</p>\n<div class="steps">\n`;
