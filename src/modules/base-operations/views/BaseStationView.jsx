@@ -23,6 +23,7 @@ import ErrorMessage from '../../../components/Layout/ErrorMessage';
 import SettingsModal from '../../../components/Settings/SettingsModal';
 import HelpDialog from '../components/HelpDialog';
 import FileBackupStatus from '../components/FileBackupStatus';
+import { useAutoFileBackup, FileBackupContext } from '../hooks/useAutoFileBackup';
 import LoadingSpinner from '../../../components/Layout/LoadingSpinner';
 
 const HeaderIcon = ({ label, Icon, onClick }) => (
@@ -41,6 +42,8 @@ const BaseStationView = ({ onExitAttempt, setHasUnsavedChanges }) => {
 
   // Store access
   const { currentRaceId, currentRace, loading, error, stats, runners, initialize, refreshData, lastSync } = useBaseOperationsStore();
+  // One file-backup state for base: the header chip and the Receive banner share it
+  const fileBackup = useAutoFileBackup(currentRaceId);
   const now = useNow();
   const { selectedRaceForMode, checkpoints, loadRace: loadRaceIntoStore, runners: raceRunners } = useRaceStore();
   const { darkMode } = useSettingsStore();
@@ -167,6 +170,7 @@ const BaseStationView = ({ onExitAttempt, setHasUnsavedChanges }) => {
   }
 
   return (
+    <FileBackupContext.Provider value={fileBackup}>
     <HotkeysProvider hotkeys={hotkeys}>
       <div className="min-h-screen bg-vk-paper dark:bg-gray-900 flex flex-col">
         <BaseAppBar
@@ -177,7 +181,7 @@ const BaseStationView = ({ onExitAttempt, setHasUnsavedChanges }) => {
           onHome={handleExit}
           right={(
             <>
-              <FileBackupStatus raceId={currentRaceId} />
+              <FileBackupStatus backup={fileBackup} />
               <HeaderIcon label="Import / Export" Icon={ArrowUpTrayIcon} onClick={() => setShowImportExport(true)} />
               <HeaderIcon label="Live Dashboard" Icon={PresentationChartLineIcon} onClick={() => navigate('/base-station/dashboard')} />
               <HeaderIcon label="Settings" Icon={Cog6ToothIcon} onClick={handleOpenSettings} />
@@ -240,6 +244,7 @@ const BaseStationView = ({ onExitAttempt, setHasUnsavedChanges }) => {
         <ImportExportModal isOpen={showImportExport} onClose={() => setShowImportExport(false)} />
       </div>
     </HotkeysProvider>
+    </FileBackupContext.Provider>
   );
 };
 
