@@ -24,6 +24,7 @@ import { categorizeRaces } from '../../utils/raceStatistics';
 import { useRaceStore } from '../../store/useRaceStore';
 import StorageService from '../../services/storage';
 import useNavigationStore, { MODULE_TYPES } from '../../shared/store/navigationStore';
+import { startTour, hasSeenTour } from '../../shared/tours/startTour';
 
 /**
  * Build checkpoint picker items, grouping linked pairs into a single entry.
@@ -87,6 +88,16 @@ const LandingPage = () => {
   useEffect(() => {
     loadRaces();
   }, []);
+
+  // First visit: show the home tour once the role cards have rendered
+  useEffect(() => {
+    if (!isLoading && !hasSeenTour('home')) startTour('home');
+  }, [isLoading]);
+
+  const replayHomeTour = () => {
+    setShowHelp(false);
+    setTimeout(() => startTour('home'), 0); // let the modal unmount first
+  };
 
   const loadRaces = async () => {
     setIsLoading(true);
@@ -247,6 +258,7 @@ const LandingPage = () => {
             <>
               <RoleCard
                 title="Checkpoint"
+                data-tour="role-checkpoint"
                 description="Mark runners as they pass your station"
                 icon={FlagIcon}
                 tint="bg-vk-blue-tint text-vk-blue"
@@ -254,6 +266,7 @@ const LandingPage = () => {
               />
               <RoleCard
                 title="Base station"
+                data-tour="role-base"
                 description="Log radio calls and watch the whole race"
                 icon={RadioIcon}
                 tint="bg-[rgba(11,45,83,0.1)] text-vk-navy"
@@ -261,6 +274,7 @@ const LandingPage = () => {
               />
               <RoleCard
                 title="Race setup"
+                data-tour="role-setup"
                 description="Create a race, runners and checkpoints"
                 icon={AdjustmentsHorizontalIcon}
                 tint="bg-vk-gold-tint text-vk-ink"
@@ -404,6 +418,10 @@ const LandingPage = () => {
             </div>
           </div>
 
+          <div>
+            <Button variant="secondary" onClick={replayHomeTour}>Take the tour</Button>
+          </div>
+
           {/* Full user guide links */}
           <div className="border-t border-gray-200 dark:border-gray-700 pt-5">
             <h4 className="font-semibold text-gray-900 dark:text-white mb-3">User Guide</h4>
@@ -462,10 +480,11 @@ const LandingPage = () => {
 };
 
 /** Role card (≥76px): icon tile, title, one-line description, chevron. */
-const RoleCard = ({ title, description, icon: Icon, tint, onClick, flat = false }) => (
+const RoleCard = ({ title, description, icon: Icon, tint, onClick, flat = false, ...rest }) => (
   <button
     type="button"
     onClick={onClick}
+    {...rest}
     className={`text-left w-full bg-white dark:bg-gray-800 border border-vk-border dark:border-gray-700 rounded-card p-4 flex items-center gap-3.5 min-h-[76px] ${flat ? '' : 'shadow-btn'} focus:outline-none focus-visible:ring-2 focus-visible:ring-vk-blue`}
   >
     <span className={`w-12 h-12 rounded-btn flex items-center justify-center shrink-0 ${tint}`}>

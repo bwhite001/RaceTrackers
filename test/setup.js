@@ -1,5 +1,5 @@
 import '@testing-library/jest-dom';
-import { vi } from 'vitest';
+import { vi, beforeEach, afterEach } from 'vitest';
 import { cleanup } from '@testing-library/react';
 import 'fake-indexeddb/auto';
 
@@ -91,6 +91,11 @@ Object.defineProperties(HTMLElement.prototype, {
       return parseFloat(this.style.height) || 0;
     },
   },
+});
+
+// The home tour auto-starts on a first visit; keep it out of every other test
+beforeEach(() => {
+  localStorage.setItem('rt-tour-seen:home', '1');
 });
 
 // Cleanup after each test

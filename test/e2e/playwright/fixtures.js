@@ -65,6 +65,12 @@ export const test = base.extend({
       });
     });
 
+    // The home tour auto-starts on a first visit; keep it out of every spec
+    // except ones that opt in with sessionStorage 'pw-tour' (spec 46).
+    await page.addInitScript(() => {
+      if (!sessionStorage.getItem('pw-tour')) localStorage.setItem('rt-tour-seen:home', '1');
+    });
+
     await page.addInitScript(() => {
       const fire = () => {
         if (typeof window.__pwNavCapture__ === 'function') {
