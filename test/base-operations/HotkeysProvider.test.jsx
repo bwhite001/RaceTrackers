@@ -45,6 +45,23 @@ describe('HotkeysProvider', () => {
     expect(handler).toHaveBeenCalled();
   });
 
+  test('ignores hotkeys and leaves Escape to a running guided tour', () => {
+    const handler = vi.fn();
+    render(
+      <HotkeysProvider hotkeys={{ 'escape': handler }}>
+        <TestComponent />
+      </HotkeysProvider>
+    );
+
+    document.body.classList.add('driver-active');
+    const ev = new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true });
+    document.dispatchEvent(ev);
+    document.body.classList.remove('driver-active');
+
+    expect(handler).not.toHaveBeenCalled();
+    expect(ev.defaultPrevented).toBe(false);
+  });
+
   test('respects enabled prop', () => {
     const handler = vi.fn();
     render(

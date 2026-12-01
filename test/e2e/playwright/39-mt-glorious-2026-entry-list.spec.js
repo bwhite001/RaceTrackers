@@ -16,6 +16,7 @@
  * Run: make build && MGT_ENTRY_LIST=/path/to/SES_Glorious_EntryList.xlsx \
  *   npx playwright test test/e2e/playwright/39-mt-glorious-2026-entry-list.spec.js --workers=1
  */
+import { skipHomeTour } from './helpers.js';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -114,6 +115,7 @@ async function openDevice(browser, label, viewport) {
     baseURL: BASE, viewport: size, timezoneId: 'Australia/Brisbane', locale: 'en-AU', serviceWorkers: 'block', acceptDownloads: true,
     ...(VIDEO_DIR && { recordVideo: { dir: VIDEO_DIR, size } }),
   });
+  await skipHomeTour(ctx);
   await ctx.clock.install({ time: new Date('2026-11-01T19:00:00+10:00') });
   if (VIDEO_DIR) await installOverlay(ctx);
   const page = await ctx.newPage();

@@ -56,6 +56,7 @@ async function open(browser, name, viewport, startAt) {
     timezoneId: 'Australia/Brisbane', locale: 'en-AU', serviceWorkers: 'block',
     recordVideo: { dir: path.join(outDir, '.raw'), size: { width: viewport.width, height: viewport.height + CAPTION_HEIGHT } },
   });
+  await ctx.addInitScript(() => localStorage.setItem('rt-tour-seen:home', '1')); // no first-visit tour in recordings
   await ctx.clock.install({ time: at(startAt) });
   await installOverlay(ctx);
 

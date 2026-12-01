@@ -31,7 +31,7 @@
 
 // Use @playwright/test directly — no fixture auto-screenshots, but shared context works correctly
 import { test, expect } from '@playwright/test';
-import { pickFirstRaceInModal, pickFirstCheckpointIfModal, fillReactInput } from './helpers.js';
+import { pickFirstRaceInModal, pickFirstCheckpointIfModal, fillReactInput, skipHomeTour } from './helpers.js';
 
 const BASE = process.env.E2E_BASE_URL || 'http://localhost:3000';
 
@@ -55,6 +55,7 @@ test.describe('Complete Race Simulation — Autumn Ultra 2025', () => {
   // ─────────────────────────────────────────────────────────────
   test.beforeAll(async ({ browser }) => {
     _ctx = await browser.newContext();
+    await skipHomeTour(_ctx);
     _page = await _ctx.newPage();
     // Dismiss all browser dialogs (e.g., SW "New version available?" confirm) to prevent
     // service-worker-triggered page reloads mid-test.

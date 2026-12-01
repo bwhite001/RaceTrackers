@@ -14,6 +14,8 @@ export const isTourActive = () => document.body.classList.contains('driver-activ
 export function startTour(name) {
   const steps = (TOURS[name] ?? []).filter((s) => document.querySelector(s.element));
   if (steps.length === 0) return false;
+  // driver.js ignores Esc/arrows while focus is in an input or tablist (e.g. base's CheckPt box)
+  document.activeElement?.blur?.();
   driver({ showProgress: true, steps }).drive();
   markTourSeen(name);
   return true;

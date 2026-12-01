@@ -30,6 +30,13 @@ describe('startTour', () => {
     expect(drive).toHaveBeenCalled();
   });
 
+  it('startTour takes focus out of inputs so the tour keys (Esc, arrows) work', () => {
+    document.body.innerHTML = '<button aria-label="Export Results"></button><input id="rx-cp" />';
+    document.getElementById('rx-cp').focus();
+    startTour('checkpoint');
+    expect(document.activeElement).toBe(document.body);
+  });
+
   it('startTour marks the tour seen', () => {
     document.body.innerHTML = '<button aria-label="Export Results"></button>';
     startTour('checkpoint');

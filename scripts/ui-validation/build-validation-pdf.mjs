@@ -122,6 +122,7 @@ async function newPage(browser, viewport, opts = {}) {
   // Service workers blocked (as in playwright.config.js): the first-visit SW
   // takeover reloads the page, which would interrupt a scripted step.
   const ctx = await browser.newContext({ viewport, acceptDownloads: true, serviceWorkers: 'block' });
+  await ctx.addInitScript(() => localStorage.setItem('rt-tour-seen:home', '1')); // no first-visit tour in recordings
   const page = await ctx.newPage();
   page.on('pageerror', e => console.log('  PAGEERROR', e.message));
   await seedRaceAt(page, BASE, opts);

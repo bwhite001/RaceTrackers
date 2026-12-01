@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useCallback } from 'react';
 import PropTypes from 'prop-types';
 import useHotkeysHook, { HOTKEY_COMBINATIONS } from '../hooks/useHotkeys';
+import { isTourActive } from '../tours/startTour';
 
 // Create context — null default so useHotkeysContext throws outside a provider
 const HotkeysContext = createContext(null);
@@ -21,6 +22,9 @@ const HotkeysProvider = ({
 }) => {
   // Custom filter to handle form elements
   const hotkeyFilter = useCallback((event) => {
+    // A guided tour owns the keyboard: swallowing Esc here would stop driver.js closing it
+    if (isTourActive()) return false;
+
     // If a custom filter is provided, run it first
     if (filter && !filter(event)) {
       return false;

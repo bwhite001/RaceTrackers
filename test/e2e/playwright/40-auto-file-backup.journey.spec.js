@@ -6,6 +6,7 @@
  * The folder picker is stood in by the browser's private file system (OPFS),
  * which gives the same kind of folder handle the real picker returns.
  */
+import { skipHomeTour } from './helpers.js';
 import { test, expect } from './fixtures.js';
 import { seedRace } from '../../../scripts/ui-validation/seed.mjs';
 
@@ -81,6 +82,7 @@ test.describe('Automatic file backup', () => {
 
     await step('A new device restores the file — call log and DNF come back', async () => {
       const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 1280, height: 900 } });
+      await skipHomeTour(ctx);
       const other = await ctx.newPage();
       await other.goto(`${BASE}/race-management`);
       await other.getByRole('button', { name: /import race/i }).first().click();

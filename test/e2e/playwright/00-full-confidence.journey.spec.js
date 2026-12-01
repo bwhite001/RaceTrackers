@@ -43,7 +43,7 @@
  */
 
 import { test, expect } from '@playwright/test';
-import { seedRace, pickFirstRaceInModal, clearAppData } from './helpers.js';
+import { seedRace, pickFirstRaceInModal, clearAppData, skipHomeTour } from './helpers.js';
 
 const BASE = process.env.E2E_BASE_URL || 'http://localhost:3000';
 
@@ -75,6 +75,7 @@ test.describe('Full Confidence Check — Race Director + Volunteer + Base Statio
 
   test.beforeAll(async ({ browser }) => {
     _ctx = await browser.newContext();
+    await skipHomeTour(_ctx);
     _page = await _ctx.newPage();
 
     // Dismiss all browser dialogs (e.g., SW "New version available?" confirm)

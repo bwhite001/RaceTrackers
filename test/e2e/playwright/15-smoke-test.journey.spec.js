@@ -26,7 +26,7 @@
  */
 
 import { test, expect } from '@playwright/test';
-import { seedRace } from './helpers.js';
+import { seedRace, skipHomeTour } from './helpers.js';
 
 const BASE = process.env.E2E_BASE_URL || 'http://localhost:3000';
 
@@ -60,6 +60,7 @@ test.describe('Smoke Test — Hinterland Ultra 2026', () => {
 
   test.beforeAll(async ({ browser }) => {
     _ctx = await browser.newContext();
+    await skipHomeTour(_ctx);
     _page = await _ctx.newPage();
     _page.on('dialog', async d => { await d.dismiss(); });
 

@@ -394,3 +394,7 @@ export async function pickRaceInModalByName(page, raceName) {
   await raceCard.waitFor({ state: 'visible', timeout: 5000 });
   await raceCard.click();
 }
+
+/** Contexts made with browser.newContext() skip fixtures.js — keep the first-visit home tour out of them. */
+export const skipHomeTour = (ctx) =>
+  ctx.addInitScript(() => localStorage.setItem('rt-tour-seen:home', '1'));
