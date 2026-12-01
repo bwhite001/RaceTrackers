@@ -31,6 +31,7 @@ import LateEntrySheet from '../components/LateEntrySheet';
 import ShortcutSheet from '../components/ShortcutSheet';
 import useKeyboardStore from '../../../shared/store/keyboardStore';
 import { resolveKey, isPhysicalKey } from '../services/keymap';
+import { isTourActive } from '../../../shared/tours/startTour';
 
 const HeaderIcon = ({ label, Icon, onClick, hint }) => (
   <button type="button" onClick={onClick} aria-label={label} title={label}
@@ -198,6 +199,7 @@ const BaseStationView = ({ onExitAttempt, setHasUnsavedChanges }) => {
     let altTimer = null;
     const stopHints = () => { clearTimeout(altTimer); altTimer = null; setAltHeld(false); };
     const onDown = (e) => {
+      if (isTourActive()) return; // a guided tour owns the keyboard (Esc/arrows)
       const editable = isEditable(e.target);
       if (isPhysicalKey(e, editable)) setPhysical();
       if (!keysOn) return;
@@ -277,7 +279,7 @@ const BaseStationView = ({ onExitAttempt, setHasUnsavedChanges }) => {
             className="space-y-6"
             data-screenshot-target
           >
-            {activeTab === 'receive' && <BaseReceive ref={receiveRef} />}
+            {activeTab === 'receive' && <div data-tour="base-receive"><BaseReceive ref={receiveRef} /></div>}
 
             {activeTab === 'overview' && (
               <BaseOverview

@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import PropTypes from 'prop-types';
 import { useHotkeys } from '../../../shared/components/HotkeysProvider';
+import { Button } from '../../../design-system/components';
+import { startTour } from '../../../shared/tours/startTour';
 
 /**
  * HelpDialog - Comprehensive help system and documentation
@@ -335,6 +337,13 @@ const HelpDialog = ({ isOpen, onClose, initialSection = 'quickStart' }) => {
           <div className="text-sm text-gray-500 dark:text-gray-400">
             Press Alt + H to open help anytime
           </div>
+          <Button
+            variant="secondary"
+            className="ml-auto mr-3"
+            onClick={() => { onClose(); setTimeout(() => startTour('baseStation'), 0); }}
+          >
+            Take the tour
+          </Button>
           <button
             onClick={onClose}
             className="btn-primary"
