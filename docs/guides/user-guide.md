@@ -404,9 +404,13 @@ At the end of a checkpoint shift, a volunteer may need to export their recorded 
 
 From the race overview, a race director can jump straight to any checkpoint's live mark-off screen. This test clicks the Checkpoint 1 link and confirms the checkpoint mark-off screen opens.
 
+**Navigate directly to checkpoint 1**
+
+![Navigate directly to checkpoint 1](assets/navigates-from-race-overview-to-a-checkpoint-step-01.jpg)
+
 **Checkpoint view — mark-off screen for CP1 open**
 
-![Checkpoint view — mark-off screen for CP1 open](assets/navigates-from-race-overview-to-a-checkpoint-step-01.jpg)
+![Checkpoint view — mark-off screen for CP1 open](assets/navigates-from-race-overview-to-a-checkpoint-step-02.jpg)
 
 ### Callout sheet tab shows runners who passed but not called in
 
@@ -460,17 +464,21 @@ When a checkpoint volunteer marks a runner as called in, the pending count badge
 
 ![Navigate directly to the transfer route](assets/navigates-to-transfer-view-and-shows-send-and-receive-tabs-step-01.jpg)
 
+**Transfer view — click Transfer Data button**
+
+![Transfer view — click Transfer Data button](assets/navigates-to-transfer-view-and-shows-send-and-receive-tabs-step-02.jpg)
+
 **Transfer view — Send and Receive tabs visible**
 
-![Transfer view — Send and Receive tabs visible](assets/navigates-to-transfer-view-and-shows-send-and-receive-tabs-step-02.jpg)
+![Transfer view — Send and Receive tabs visible](assets/navigates-to-transfer-view-and-shows-send-and-receive-tabs-step-03.jpg)
 
 **Transfer view — Send tab is active by default**
 
-![Transfer view — Send tab is active by default](assets/navigates-to-transfer-view-and-shows-send-and-receive-tabs-step-03.jpg)
+![Transfer view — Send tab is active by default](assets/navigates-to-transfer-view-and-shows-send-and-receive-tabs-step-04.jpg)
 
 **Transfer view — scope options are visible**
 
-![Transfer view — scope options are visible](assets/navigates-to-transfer-view-and-shows-send-and-receive-tabs-step-04.jpg)
+![Transfer view — scope options are visible](assets/navigates-to-transfer-view-and-shows-send-and-receive-tabs-step-05.jpg)
 
 ### Shows empty state warning when no runners are marked off
 
@@ -1124,6 +1132,18 @@ Base keeps the race-wide out list. Mark runners DNF or DNS in bulk by typing or 
 
 Overdue runners, who is still on course, times by checkpoint and the call log — each as CSV or print. Needs attention lists duplicates, out-of-order times, skipped checkpoints, sightings after DNF / DNS, unknown bibs and impossible pace; resolve each in place, with Undo.
 
+### Matrix keeps times for DNS runners
+
+
+
+**Mark 101 DNS (it was seen — flagged, applied anyway)**
+
+![Mark 101 DNS (it was seen — flagged, applied anyway)](assets/matrix-keeps-times-for-dns-runners-step-01.jpg)
+
+**Times by checkpoint — times kept, DNS in the Status column, CSV matches**
+
+![Times by checkpoint — times kept, DNS in the Status column, CSV matches](assets/matrix-keeps-times-for-dns-runners-step-02.jpg)
+
 ### Base resolves a duplicate and an out-of-order time until checks are clear
 
 
@@ -1163,18 +1183,6 @@ Overdue runners, who is still on course, times by checkpoint and the call log �
 **Call log — calls and numbers per checkpoint; CSV available**
 
 ![Call log — calls and numbers per checkpoint; CSV available](assets/base-reports-show-still-on-course-times-by-checkpoint-and-the-call-log-step-03.jpg)
-
-### Matrix keeps times for DNS runners
-
-
-
-**Mark 101 DNS (it was seen — flagged, applied anyway)**
-
-![Mark 101 DNS (it was seen — flagged, applied anyway)](assets/matrix-keeps-times-for-dns-runners-step-01.jpg)
-
-**Times by checkpoint — times kept, DNS in the Status column, CSV matches**
-
-![Times by checkpoint — times kept, DNS in the Status column, CSV matches](assets/matrix-keeps-times-for-dns-runners-step-02.jpg)
 
 ### Reports undo stays with its list and says what it undoes
 
@@ -1407,6 +1415,54 @@ Type the checkpoint, Enter, the time, Enter, then each number followed by Enter.
 
 Nothing changes on air: the radio procedure is the same.
 
+### Base lists who is missing at a checkpoint and who is out
+
+
+
+**The board shows how many are still to come at each checkpoint**
+
+![The board shows how many are still to come at each checkpoint](assets/base-lists-who-is-missing-at-a-checkpoint-and-who-is-out-step-01.jpg)
+
+**Alt+G with CP2 open — Missing at CP2, every bib on its own row**
+
+![Alt+G with CP2 open — Missing at CP2, every bib on its own row](assets/base-lists-who-is-missing-at-a-checkpoint-and-who-is-out-step-02.jpg)
+
+**Print view — race, checkpoint and the time printed**
+
+![Print view — race, checkpoint and the time printed](assets/base-lists-who-is-missing-at-a-checkpoint-and-who-is-out-step-03.jpg)
+
+**Alt+S — Out of the race matches the DNF / DNS tab**
+
+![Alt+S — Out of the race matches the DNF / DNS tab](assets/base-lists-who-is-missing-at-a-checkpoint-and-who-is-out-step-04.jpg)
+
+**A DNF at CP2 lowers "to come" at CP3 and Finish only**
+
+![A DNF at CP2 lowers "to come" at CP3 and Finish only](assets/base-lists-who-is-missing-at-a-checkpoint-and-who-is-out-step-05.jpg)
+
+### Base records a stopwatch finish, one time per runner
+
+
+
+**Race setup — Own time per runner at the Finish (off by default)**
+
+![Race setup — Own time per runner at the Finish (off by default)](assets/base-records-a-stopwatch-finish-one-time-per-runner-step-01.jpg)
+
+**F ⏎ time ⏎ number ⏎ — focus goes back to Time for the next runner**
+
+![F ⏎ time ⏎ number ⏎ — focus goes back to Time for the next runner](assets/base-records-a-stopwatch-finish-one-time-per-runner-step-02.jpg)
+
+**Elapsed time +1:30:15 — counted from the runner's wave start**
+
+![Elapsed time +1:30:15 — counted from the runner's wave start](assets/base-records-a-stopwatch-finish-one-time-per-runner-step-03.jpg)
+
+**Times by checkpoint shows the exact finish times, with seconds**
+
+![Times by checkpoint shows the exact finish times, with seconds](assets/base-records-a-stopwatch-finish-one-time-per-runner-step-04.jpg)
+
+**Own times off for this call — back to 5-minute blocks**
+
+![Own times off for this call — back to 5-minute blocks](assets/base-records-a-stopwatch-finish-one-time-per-runner-step-05.jpg)
+
 ### A WICEN2 operator takes calls at base from the keyboard
 
 
@@ -1466,54 +1522,6 @@ Nothing changes on air: the radio procedure is the same.
 **Keys off — typing a checkpoint and Alt+U do nothing**
 
 ![Keys off — typing a checkpoint and Alt+U do nothing](assets/the-race-director-turns-wicen2-keys-off-in-settings-step-02.jpg)
-
-### Base lists who is missing at a checkpoint and who is out
-
-
-
-**The board shows how many are still to come at each checkpoint**
-
-![The board shows how many are still to come at each checkpoint](assets/base-lists-who-is-missing-at-a-checkpoint-and-who-is-out-step-01.jpg)
-
-**Alt+G with CP2 open — Missing at CP2, every bib on its own row**
-
-![Alt+G with CP2 open — Missing at CP2, every bib on its own row](assets/base-lists-who-is-missing-at-a-checkpoint-and-who-is-out-step-02.jpg)
-
-**Print view — race, checkpoint and the time printed**
-
-![Print view — race, checkpoint and the time printed](assets/base-lists-who-is-missing-at-a-checkpoint-and-who-is-out-step-03.jpg)
-
-**Alt+S — Out of the race matches the DNF / DNS tab**
-
-![Alt+S — Out of the race matches the DNF / DNS tab](assets/base-lists-who-is-missing-at-a-checkpoint-and-who-is-out-step-04.jpg)
-
-**A DNF at CP2 lowers "to come" at CP3 and Finish only**
-
-![A DNF at CP2 lowers "to come" at CP3 and Finish only](assets/base-lists-who-is-missing-at-a-checkpoint-and-who-is-out-step-05.jpg)
-
-### Base records a stopwatch finish, one time per runner
-
-
-
-**Race setup — Own time per runner at the Finish (off by default)**
-
-![Race setup — Own time per runner at the Finish (off by default)](assets/base-records-a-stopwatch-finish-one-time-per-runner-step-01.jpg)
-
-**F ⏎ time ⏎ number ⏎ — focus goes back to Time for the next runner**
-
-![F ⏎ time ⏎ number ⏎ — focus goes back to Time for the next runner](assets/base-records-a-stopwatch-finish-one-time-per-runner-step-02.jpg)
-
-**Elapsed time +1:30:15 — counted from the runner's wave start**
-
-![Elapsed time +1:30:15 — counted from the runner's wave start](assets/base-records-a-stopwatch-finish-one-time-per-runner-step-03.jpg)
-
-**Times by checkpoint shows the exact finish times, with seconds**
-
-![Times by checkpoint shows the exact finish times, with seconds](assets/base-records-a-stopwatch-finish-one-time-per-runner-step-04.jpg)
-
-**Own times off for this call — back to 5-minute blocks**
-
-![Own times off for this call — back to 5-minute blocks](assets/base-records-a-stopwatch-finish-one-time-per-runner-step-05.jpg)
 
 ## Guided Tours
 
@@ -1735,14 +1743,6 @@ The Race Maintenance module card should always be visible on the home screen so 
 
 ![Scan race QR code opens the import screen](assets/home-shows-the-three-roles-the-current-race-and-scan-race-qr-code-step-03.jpg)
 
-### Footer names the club
-
-
-
-**Footer — "Ipswich & District Radio Club · VK4WIP"**
-
-![Footer — "Ipswich & District Radio Club · VK4WIP"](assets/footer-names-the-club-step-01.jpg)
-
 ### Sheets trap focus and close on Escape
 
 
@@ -1766,6 +1766,14 @@ The Race Maintenance module card should always be visible on the home screen so 
 **Unmark — Undo shows, then goes by itself**
 
 ![Unmark — Undo shows, then goes by itself](assets/undo-bar-clears-itself-after-about-six-seconds-step-01.jpg)
+
+### Footer names the club
+
+
+
+**Footer — "Ipswich & District Radio Club · VK4WIP"**
+
+![Footer — "Ipswich & District Radio Club · VK4WIP"](assets/footer-names-the-club-step-01.jpg)
 
 ## Settings
 
@@ -1863,29 +1871,41 @@ Changes made in settings should be saved and remembered. If dark mode is turned 
 
 ![Back — returns to Settings](assets/share-race-screen-offers-qr-download-email-and-copy-step-03.jpg)
 
+### Settings cancel undoes the theme preview
+
+
+
+**Pick Dark — the page previews it; Cancel puts Light back**
+
+![Pick Dark — the page previews it; Cancel puts Light back](assets/settings-cancel-undoes-the-theme-preview-step-01.jpg)
+
+### Settings persist after reload
+
+
+
+**Reload — still Dark**
+
+![Reload — still Dark](assets/settings-persist-after-reload-step-01.jpg)
+
 ### Locked buttons look locked
 
 
 
-**Mark off — Mark is locked until a number is typed**
-
-![Mark off — Mark is locked until a number is typed](assets/locked-buttons-look-locked-step-01.jpg)
-
 **Read-out — Next is locked until every number is ticked**
 
-![Read-out — Next is locked until every number is ticked](assets/locked-buttons-look-locked-step-02.jpg)
+![Read-out — Next is locked until every number is ticked](assets/locked-buttons-look-locked-step-01.jpg)
 
 **Share race — Show full screen is locked when the race is too big for one QR**
 
-![Share race — Show full screen is locked when the race is too big for one QR](assets/locked-buttons-look-locked-step-03.jpg)
+![Share race — Show full screen is locked when the race is too big for one QR](assets/locked-buttons-look-locked-step-02.jpg)
 
 **Base Receive — Complete and At now are locked with nothing to send**
 
-![Base Receive — Complete and At now are locked with nothing to send](assets/locked-buttons-look-locked-step-04.jpg)
+![Base Receive — Complete and At now are locked with nothing to send](assets/locked-buttons-look-locked-step-03.jpg)
 
 **DNF / DNS — "Add numbers to mark" is locked**
 
-![DNF / DNS — "Add numbers to mark" is locked](assets/locked-buttons-look-locked-step-05.jpg)
+![DNF / DNS — "Add numbers to mark" is locked](assets/locked-buttons-look-locked-step-04.jpg)
 
 ### Dark mode passes colour contrast
 
@@ -1918,22 +1938,6 @@ Changes made in settings should be saved and remembered. If dark mode is turned 
 **Base Receive in Sunlight**
 
 ![Base Receive in Sunlight](assets/sunlight-on-the-working-screens-step-04.jpg)
-
-### Settings cancel undoes the theme preview
-
-
-
-**Pick Dark — the page previews it; Cancel puts Light back**
-
-![Pick Dark — the page previews it; Cancel puts Light back](assets/settings-cancel-undoes-the-theme-preview-step-01.jpg)
-
-### Settings persist after reload
-
-
-
-**Reload — still Dark**
-
-![Reload — still Dark](assets/settings-persist-after-reload-step-01.jpg)
 
 ## Complete Race Walkthrough
 
@@ -1995,25 +1999,29 @@ How to operate two checkpoints at the same physical location — for example, an
 
 ![Checkpoint picker — linked pair shown as single card with link icon](assets/volunteer-operates-linked-turnaround-checkpoints-from-one-interface-step-03.jpg)
 
+**Select the linked pair — navigate to dual checkpoint view**
+
+![Select the linked pair — navigate to dual checkpoint view](assets/volunteer-operates-linked-turnaround-checkpoints-from-one-interface-step-04.jpg)
+
 **Dual view loads — CP tab switcher shows CP1 and CP4**
 
-![Dual view loads — CP tab switcher shows CP1 and CP4](assets/volunteer-operates-linked-turnaround-checkpoints-from-one-interface-step-04.jpg)
+![Dual view loads — CP tab switcher shows CP1 and CP4](assets/volunteer-operates-linked-turnaround-checkpoints-from-one-interface-step-05.jpg)
 
 **Mark runners 100 and 101 in CP1 (outbound) via quick entry**
 
-![Mark runners 100 and 101 in CP1 (outbound) via quick entry](assets/volunteer-operates-linked-turnaround-checkpoints-from-one-interface-step-05.jpg)
+![Mark runners 100 and 101 in CP1 (outbound) via quick entry](assets/volunteer-operates-linked-turnaround-checkpoints-from-one-interface-step-06.jpg)
 
 **Switch to CP4 tab — stars appear on runners 100 and 101**
 
-![Switch to CP4 tab — stars appear on runners 100 and 101](assets/volunteer-operates-linked-turnaround-checkpoints-from-one-interface-step-06.jpg)
+![Switch to CP4 tab — stars appear on runners 100 and 101](assets/volunteer-operates-linked-turnaround-checkpoints-from-one-interface-step-07.jpg)
 
 **Mark runner 100 in CP4 (return) via quick entry**
 
-![Mark runner 100 in CP4 (return) via quick entry](assets/volunteer-operates-linked-turnaround-checkpoints-from-one-interface-step-07.jpg)
+![Mark runner 100 in CP4 (return) via quick entry](assets/volunteer-operates-linked-turnaround-checkpoints-from-one-interface-step-08.jpg)
 
 **Overview tab — runner 100 shows Both, runner 101 shows CP1 Only**
 
-![Overview tab — runner 100 shows Both, runner 101 shows CP1 Only](assets/volunteer-operates-linked-turnaround-checkpoints-from-one-interface-step-08.jpg)
+![Overview tab — runner 100 shows Both, runner 101 shows CP1 Only](assets/volunteer-operates-linked-turnaround-checkpoints-from-one-interface-step-09.jpg)
 
 ## Checkpoint: Fixing Mistakes and Reading Out
 

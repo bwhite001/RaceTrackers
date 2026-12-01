@@ -35,6 +35,11 @@ test.describe('Guided Tours', () => {
         await popover(page).getByRole('button', { name: /next/i }).click();
         await showing(page, t);
       }
+      // A tap on the highlighted element (Help) doesn't act mid-tour
+      const box = await page.getByRole('button', { name: 'Help' }).boundingBox();
+      await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+      await expect(page.getByText('Race Tracker Pro — Help')).toBeHidden();
+      await showing(page, 'Help and tours');
       await popover(page).getByRole('button', { name: /done/i }).click();
       await expect(popover(page)).toBeHidden();
     });

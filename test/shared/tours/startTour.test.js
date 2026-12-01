@@ -1,15 +1,17 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 const drive = vi.fn();
-vi.mock('driver.js', () => ({ driver: vi.fn(() => ({ drive })) }));
+const destroy = vi.fn();
+vi.mock('driver.js', () => ({ driver: vi.fn(() => ({ drive, destroy })) }));
 vi.mock('driver.js/dist/driver.css', () => ({}));
 
 import { driver } from 'driver.js';
-import { startTour, hasSeenTour, isTourActive } from '../../../src/shared/tours/startTour.js';
+import { startTour, stopTour, hasSeenTour, isTourActive } from '../../../src/shared/tours/startTour.js';
 import { TOURS } from '../../../src/shared/tours/tours.js';
 
 describe('startTour', () => {
   beforeEach(() => {
+    stopTour(); // module keeps the running tour between tests
     localStorage.clear();
     document.body.innerHTML = '';
     vi.clearAllMocks();
@@ -35,6 +37,31 @@ describe('startTour', () => {
     document.getElementById('rx-cp').focus();
     startTour('checkpoint');
     expect(document.activeElement).toBe(document.body);
+  });
+
+  it('the highlighted element cannot be clicked through mid-tour', () => {
+    document.body.innerHTML = '<button aria-label="Export Results"></button>';
+    startTour('checkpoint');
+    expect(driver.mock.calls[0][0].disableActiveInteraction).toBe(true);
+  });
+
+  it('starting a tour ends one still running', () => {
+    document.body.innerHTML = '<button aria-label="Export Results"></button>';
+    startTour('checkpoint');
+    expect(destroy).not.toHaveBeenCalled();
+    startTour('checkpoint');
+    expect(destroy).toHaveBeenCalledTimes(1);
+  });
+
+  it('stopTour ends the running tour, and is a no-op with none', () => {
+    stopTour();
+    document.body.innerHTML = '<button aria-label="Export Results"></button>';
+    startTour('checkpoint');
+    destroy.mockClear();
+    stopTour();
+    expect(destroy).toHaveBeenCalledTimes(1);
+    stopTour();
+    expect(destroy).toHaveBeenCalledTimes(1);
   });
 
   it('startTour marks the tour seen', () => {

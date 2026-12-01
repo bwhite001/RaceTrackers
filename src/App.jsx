@@ -21,6 +21,7 @@ import RaceEditView from './modules/race-maintenance/views/RaceEditView';
 import LiveDashboardView from './views/LiveDashboardView';
 import KeyCheckView from './views/dev/KeyCheckView';
 import Footer from './components/Layout/Footer';
+import TourGate from './shared/tours/TourGate';
 
 // Screens not yet on the full-bleed VK4WIP shell keep the old padded container
 const Padded = ({ children }) => <div className="container mx-auto px-4 py-8">{children}</div>;
@@ -144,6 +145,7 @@ function App() {
         </main>
 
         <FooterGate />
+        <TourGate />
       </div>
     </Router>
     </ToastProvider>
