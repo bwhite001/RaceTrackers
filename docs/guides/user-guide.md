@@ -404,13 +404,9 @@ At the end of a checkpoint shift, a volunteer may need to export their recorded 
 
 From the race overview, a race director can jump straight to any checkpoint's live mark-off screen. This test clicks the Checkpoint 1 link and confirms the checkpoint mark-off screen opens.
 
-**Navigate directly to checkpoint 1**
-
-![Navigate directly to checkpoint 1](assets/navigates-from-race-overview-to-a-checkpoint-step-01.jpg)
-
 **Checkpoint view — mark-off screen for CP1 open**
 
-![Checkpoint view — mark-off screen for CP1 open](assets/navigates-from-race-overview-to-a-checkpoint-step-02.jpg)
+![Checkpoint view — mark-off screen for CP1 open](assets/navigates-from-race-overview-to-a-checkpoint-step-01.jpg)
 
 ### Callout sheet tab shows runners who passed but not called in
 
@@ -464,21 +460,17 @@ When a checkpoint volunteer marks a runner as called in, the pending count badge
 
 ![Navigate directly to the transfer route](assets/navigates-to-transfer-view-and-shows-send-and-receive-tabs-step-01.jpg)
 
-**Transfer view — click Transfer Data button**
-
-![Transfer view — click Transfer Data button](assets/navigates-to-transfer-view-and-shows-send-and-receive-tabs-step-02.jpg)
-
 **Transfer view — Send and Receive tabs visible**
 
-![Transfer view — Send and Receive tabs visible](assets/navigates-to-transfer-view-and-shows-send-and-receive-tabs-step-03.jpg)
+![Transfer view — Send and Receive tabs visible](assets/navigates-to-transfer-view-and-shows-send-and-receive-tabs-step-02.jpg)
 
 **Transfer view — Send tab is active by default**
 
-![Transfer view — Send tab is active by default](assets/navigates-to-transfer-view-and-shows-send-and-receive-tabs-step-04.jpg)
+![Transfer view — Send tab is active by default](assets/navigates-to-transfer-view-and-shows-send-and-receive-tabs-step-03.jpg)
 
 **Transfer view — scope options are visible**
 
-![Transfer view — scope options are visible](assets/navigates-to-transfer-view-and-shows-send-and-receive-tabs-step-05.jpg)
+![Transfer view — scope options are visible](assets/navigates-to-transfer-view-and-shows-send-and-receive-tabs-step-04.jpg)
 
 ### Shows empty state warning when no runners are marked off
 
@@ -968,30 +960,6 @@ Take a Scores Checkpoint call one checkpoint at a time: pick who is calling, tak
 
 Base keeps the race-wide out list. Mark runners DNF or DNS in bulk by typing or pasting numbers, check the warnings, and clear anyone who is back in. The Overview shows who is on course, overdue alerts, checkpoint progress and the current leaders.
 
-### Overdue waits for the checkpoint to report
-
-
-
-**Overview — CP2 is only behind on calls: gold note, no red alert**
-
-![Overview — CP2 is only behind on calls: gold note, no red alert](assets/overdue-waits-for-the-checkpoint-to-report-step-01.jpg)
-
-**CP2 calls in up to now without those runners — now they are overdue**
-
-![CP2 calls in up to now without those runners — now they are overdue](assets/overdue-waits-for-the-checkpoint-to-report-step-02.jpg)
-
-### On course count matches report
-
-
-
-**Overview — On course tile with "not seen yet"**
-
-![Overview — On course tile with "not seen yet"](assets/on-course-count-matches-report-step-01.jpg)
-
-**Reports — Still on course shows the same numbers**
-
-![Reports — Still on course shows the same numbers](assets/on-course-count-matches-report-step-02.jpg)
-
 ### Base marks a pasted list DNF with checks, clears one and undoes
 
 
@@ -1031,6 +999,30 @@ Base keeps the race-wide out list. Mark runners DNF or DNS in bulk by typing or 
 **Current leaders — furthest along first, gold badge for #1**
 
 ![Current leaders — furthest along first, gold badge for #1](assets/base-overview-shows-tiles-checkpoint-progress-and-current-leaders-step-02.jpg)
+
+### Overdue waits for the checkpoint to report
+
+
+
+**Overview — CP2 is only behind on calls: gold note, no red alert**
+
+![Overview — CP2 is only behind on calls: gold note, no red alert](assets/overdue-waits-for-the-checkpoint-to-report-step-01.jpg)
+
+**CP2 calls in up to now without those runners — now they are overdue**
+
+![CP2 calls in up to now without those runners — now they are overdue](assets/overdue-waits-for-the-checkpoint-to-report-step-02.jpg)
+
+### On course count matches report
+
+
+
+**Overview — On course tile with "not seen yet"**
+
+![Overview — On course tile with "not seen yet"](assets/on-course-count-matches-report-step-01.jpg)
+
+**Reports — Still on course shows the same numbers**
+
+![Reports — Still on course shows the same numbers](assets/on-course-count-matches-report-step-02.jpg)
 
 ### Rejected chips match receive and out list rows are not cut off
 
@@ -1132,18 +1124,6 @@ Base keeps the race-wide out list. Mark runners DNF or DNS in bulk by typing or 
 
 Overdue runners, who is still on course, times by checkpoint and the call log — each as CSV or print. Needs attention lists duplicates, out-of-order times, skipped checkpoints, sightings after DNF / DNS, unknown bibs and impossible pace; resolve each in place, with Undo.
 
-### Matrix keeps times for DNS runners
-
-
-
-**Mark 101 DNS (it was seen — flagged, applied anyway)**
-
-![Mark 101 DNS (it was seen — flagged, applied anyway)](assets/matrix-keeps-times-for-dns-runners-step-01.jpg)
-
-**Times by checkpoint — times kept, DNS in the Status column, CSV matches**
-
-![Times by checkpoint — times kept, DNS in the Status column, CSV matches](assets/matrix-keeps-times-for-dns-runners-step-02.jpg)
-
 ### Base resolves a duplicate and an out-of-order time until checks are clear
 
 
@@ -1183,6 +1163,18 @@ Overdue runners, who is still on course, times by checkpoint and the call log �
 **Call log — calls and numbers per checkpoint; CSV available**
 
 ![Call log — calls and numbers per checkpoint; CSV available](assets/base-reports-show-still-on-course-times-by-checkpoint-and-the-call-log-step-03.jpg)
+
+### Matrix keeps times for DNS runners
+
+
+
+**Mark 101 DNS (it was seen — flagged, applied anyway)**
+
+![Mark 101 DNS (it was seen — flagged, applied anyway)](assets/matrix-keeps-times-for-dns-runners-step-01.jpg)
+
+**Times by checkpoint — times kept, DNS in the Status column, CSV matches**
+
+![Times by checkpoint — times kept, DNS in the Status column, CSV matches](assets/matrix-keeps-times-for-dns-runners-step-02.jpg)
 
 ### Reports undo stays with its list and says what it undoes
 
@@ -1415,30 +1407,6 @@ Type the checkpoint, Enter, the time, Enter, then each number followed by Enter.
 
 Nothing changes on air: the radio procedure is the same.
 
-### Base lists who is missing at a checkpoint and who is out
-
-
-
-**The board shows how many are still to come at each checkpoint**
-
-![The board shows how many are still to come at each checkpoint](assets/base-lists-who-is-missing-at-a-checkpoint-and-who-is-out-step-01.jpg)
-
-**Alt+G with CP2 open — Missing at CP2, every bib on its own row**
-
-![Alt+G with CP2 open — Missing at CP2, every bib on its own row](assets/base-lists-who-is-missing-at-a-checkpoint-and-who-is-out-step-02.jpg)
-
-**Print view — race, checkpoint and the time printed**
-
-![Print view — race, checkpoint and the time printed](assets/base-lists-who-is-missing-at-a-checkpoint-and-who-is-out-step-03.jpg)
-
-**Alt+S — Out of the race matches the DNF / DNS tab**
-
-![Alt+S — Out of the race matches the DNF / DNS tab](assets/base-lists-who-is-missing-at-a-checkpoint-and-who-is-out-step-04.jpg)
-
-**A DNF at CP2 lowers "to come" at CP3 and Finish only**
-
-![A DNF at CP2 lowers "to come" at CP3 and Finish only](assets/base-lists-who-is-missing-at-a-checkpoint-and-who-is-out-step-05.jpg)
-
 ### A WICEN2 operator takes calls at base from the keyboard
 
 
@@ -1499,6 +1467,30 @@ Nothing changes on air: the radio procedure is the same.
 
 ![Keys off — typing a checkpoint and Alt+U do nothing](assets/the-race-director-turns-wicen2-keys-off-in-settings-step-02.jpg)
 
+### Base lists who is missing at a checkpoint and who is out
+
+
+
+**The board shows how many are still to come at each checkpoint**
+
+![The board shows how many are still to come at each checkpoint](assets/base-lists-who-is-missing-at-a-checkpoint-and-who-is-out-step-01.jpg)
+
+**Alt+G with CP2 open — Missing at CP2, every bib on its own row**
+
+![Alt+G with CP2 open — Missing at CP2, every bib on its own row](assets/base-lists-who-is-missing-at-a-checkpoint-and-who-is-out-step-02.jpg)
+
+**Print view — race, checkpoint and the time printed**
+
+![Print view — race, checkpoint and the time printed](assets/base-lists-who-is-missing-at-a-checkpoint-and-who-is-out-step-03.jpg)
+
+**Alt+S — Out of the race matches the DNF / DNS tab**
+
+![Alt+S — Out of the race matches the DNF / DNS tab](assets/base-lists-who-is-missing-at-a-checkpoint-and-who-is-out-step-04.jpg)
+
+**A DNF at CP2 lowers "to come" at CP3 and Finish only**
+
+![A DNF at CP2 lowers "to come" at CP3 and Finish only](assets/base-lists-who-is-missing-at-a-checkpoint-and-who-is-out-step-05.jpg)
+
 ### Base records a stopwatch finish, one time per runner
 
 
@@ -1522,6 +1514,62 @@ Nothing changes on air: the radio procedure is the same.
 **Own times off for this call — back to 5-minute blocks**
 
 ![Own times off for this call — back to 5-minute blocks](assets/base-records-a-stopwatch-finish-one-time-per-runner-step-05.jpg)
+
+## Guided Tours
+
+Each screen has a short click-through tour. The home tour runs on your first visit, and every tour can be replayed from Help.
+
+### First visit shows the home tour and it can be replayed from Help
+
+
+
+**Home tour opens on first visit**
+
+![Home tour opens on first visit](assets/first-visit-shows-the-home-tour-and-it-can-be-replayed-from-help-step-01.jpg)
+
+**Next through to Help and tours**
+
+![Next through to Help and tours](assets/first-visit-shows-the-home-tour-and-it-can-be-replayed-from-help-step-02.jpg)
+
+**Reload — tour does not reappear**
+
+![Reload — tour does not reappear](assets/first-visit-shows-the-home-tour-and-it-can-be-replayed-from-help-step-03.jpg)
+
+**Replay from Help → Take the tour**
+
+![Replay from Help → Take the tour](assets/first-visit-shows-the-home-tour-and-it-can-be-replayed-from-help-step-04.jpg)
+
+### Checkpoint operator replays the checkpoint tour
+
+
+
+**Tour button starts the checkpoint tour**
+
+![Tour button starts the checkpoint tour](assets/checkpoint-operator-replays-the-checkpoint-tour-step-01.jpg)
+
+**Step through to Mark runners**
+
+![Step through to Mark runners](assets/checkpoint-operator-replays-the-checkpoint-tour-step-02.jpg)
+
+**Dark mode — tour popover stays readable**
+
+![Dark mode — tour popover stays readable](assets/checkpoint-operator-replays-the-checkpoint-tour-step-03.jpg)
+
+### Base station tour pauses the keyboard
+
+
+
+**Help → Take the tour**
+
+![Help → Take the tour](assets/base-station-tour-pauses-the-keyboard-step-01.jpg)
+
+**Keys do not reach base while touring**
+
+![Keys do not reach base while touring](assets/base-station-tour-pauses-the-keyboard-step-02.jpg)
+
+**Escape ends the tour and keys work again**
+
+![Escape ends the tour and keys work again](assets/base-station-tour-pauses-the-keyboard-step-03.jpg)
 
 ## Importing & Exporting Data
 
@@ -1687,6 +1735,14 @@ The Race Maintenance module card should always be visible on the home screen so 
 
 ![Scan race QR code opens the import screen](assets/home-shows-the-three-roles-the-current-race-and-scan-race-qr-code-step-03.jpg)
 
+### Footer names the club
+
+
+
+**Footer — "Ipswich & District Radio Club · VK4WIP"**
+
+![Footer — "Ipswich & District Radio Club · VK4WIP"](assets/footer-names-the-club-step-01.jpg)
+
 ### Sheets trap focus and close on Escape
 
 
@@ -1710,14 +1766,6 @@ The Race Maintenance module card should always be visible on the home screen so 
 **Unmark — Undo shows, then goes by itself**
 
 ![Unmark — Undo shows, then goes by itself](assets/undo-bar-clears-itself-after-about-six-seconds-step-01.jpg)
-
-### Footer names the club
-
-
-
-**Footer — "Ipswich & District Radio Club · VK4WIP"**
-
-![Footer — "Ipswich & District Radio Club · VK4WIP"](assets/footer-names-the-club-step-01.jpg)
 
 ## Settings
 
@@ -1815,22 +1863,6 @@ Changes made in settings should be saved and remembered. If dark mode is turned 
 
 ![Back — returns to Settings](assets/share-race-screen-offers-qr-download-email-and-copy-step-03.jpg)
 
-### Settings cancel undoes the theme preview
-
-
-
-**Pick Dark — the page previews it; Cancel puts Light back**
-
-![Pick Dark — the page previews it; Cancel puts Light back](assets/settings-cancel-undoes-the-theme-preview-step-01.jpg)
-
-### Settings persist after reload
-
-
-
-**Reload — still Dark**
-
-![Reload — still Dark](assets/settings-persist-after-reload-step-01.jpg)
-
 ### Locked buttons look locked
 
 
@@ -1886,6 +1918,22 @@ Changes made in settings should be saved and remembered. If dark mode is turned 
 **Base Receive in Sunlight**
 
 ![Base Receive in Sunlight](assets/sunlight-on-the-working-screens-step-04.jpg)
+
+### Settings cancel undoes the theme preview
+
+
+
+**Pick Dark — the page previews it; Cancel puts Light back**
+
+![Pick Dark — the page previews it; Cancel puts Light back](assets/settings-cancel-undoes-the-theme-preview-step-01.jpg)
+
+### Settings persist after reload
+
+
+
+**Reload — still Dark**
+
+![Reload — still Dark](assets/settings-persist-after-reload-step-01.jpg)
 
 ## Complete Race Walkthrough
 
