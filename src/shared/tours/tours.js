@@ -15,14 +15,14 @@ export const TOURS = {
   ],
   checkpoint: [
     step('[data-tour="cp-stats"]', 'Your numbers', 'Passed, still to come, and how many runners you still need to call in to base.'),
-    step('[data-tour="cp-role"]', 'Your role', 'Marker records runners. Radio operator calls them in. Two people can share a checkpoint.'),
+    step('[aria-label="Checkpoint role"]', 'Your role', 'Marker records runners. Radio operator calls them in. Two people can share a checkpoint.'),
     step('[data-tour="cp-grid"]', 'Mark runners', "Tap a runner's number as they pass. It records the time straight away."),
-    step('[data-tour="cp-tabs"]', 'Tabs', 'Mark off, Callout (what to read to base) and Overview.'),
+    step('[aria-label="Checkpoint tabs"]', 'Tabs', 'Mark off, Callout (what to read to base) and Overview.'),
     step('[aria-label="Transfer Data"]', 'No network?', 'Hand results to base by QR code.'),
     step('[aria-label="Export Results"]', 'Export', "Save this checkpoint's results to a file."),
   ],
   baseStation: [
-    step('[data-tour="base-tabs"]', 'Tabs', 'Receive radio calls, overview, status, crews and reports.'),
+    step('[aria-label="Base station tabs"]', 'Tabs', 'Receive radio calls, overview, status, crews and reports.'),
     step('[data-tour="base-receive"]', 'Log a call', 'Type the checkpoint and runner numbers as base hears them.'),
     step('[aria-label="Import / Export"]', 'Import / Export', 'Bring in checkpoint files or QR transfers, and export results.'),
     step('[aria-label="Live Dashboard"]', 'Live dashboard', 'A big-screen view of the race for the base tent.'),

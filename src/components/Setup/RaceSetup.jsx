@@ -10,7 +10,8 @@ import {
   Card,
   CardBody
 } from '../../design-system/components';
-import { ChevronLeftIcon } from '@heroicons/react/24/outline';
+import { ChevronLeftIcon, QuestionMarkCircleIcon } from '@heroicons/react/24/outline';
+import { startTour } from '../../shared/tours/startTour';
 
 import TemplateSelectionStep from './TemplateSelectionStep';
 import RaceDetailsStep from './RaceDetailsStep';
@@ -214,6 +215,14 @@ const RaceSetup = ({ onExitAttempt, setHasUnsavedChanges }) => {
               Step {currentStep + 1} of {totalSteps} · {stepLabels[currentStep]}
             </div>
           </div>
+          <button
+            type="button"
+            onClick={() => startTour('raceSetup')}
+            aria-label="Setup tour"
+            className="ml-auto w-11 h-11 flex items-center justify-center rounded-btn hover:bg-white/10"
+          >
+            <QuestionMarkCircleIcon className="w-[22px] h-[22px]" aria-hidden="true" />
+          </button>
         </div>
         <div
           className="grid gap-1.5 px-2"

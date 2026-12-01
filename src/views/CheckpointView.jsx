@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { ArrowDownTrayIcon, ArrowsRightLeftIcon, QrCodeIcon, ClockIcon } from '@heroicons/react/24/outline';
+import { ArrowDownTrayIcon, ArrowsRightLeftIcon, QrCodeIcon, ClockIcon, QuestionMarkCircleIcon } from '@heroicons/react/24/outline';
 import { withOperationExit } from '../shared/components/ExitOperationModal';
 import useNavigationStore, { MODULE_TYPES } from '../shared/store/navigationStore';
 import useCheckpointStore from '../modules/checkpoint-operations/store/checkpointStore';
@@ -21,6 +21,7 @@ import ExportCheckpointResultsModal from '../modules/checkpoint-operations/compo
 import RadioOperatorView from '../modules/checkpoint-operations/components/RadioOperatorView';
 import BatchShareModal from '../modules/checkpoint-operations/components/transfer/BatchShareModal';
 import TransferService from '../modules/checkpoint-operations/services/TransferService';
+import { startTour } from '../shared/tours/startTour';
 
 const HeaderIcon = ({ label, onClick, Icon }) => (
   <button type="button" onClick={onClick} aria-label={label} title={label}
@@ -127,7 +128,7 @@ const CheckpointView = ({ onExitAttempt, setHasUnsavedChanges }) => {
       title: `Checkpoint ${cpNumber}`,
       subtitle: location,
       body: (
-        <div className="grid grid-cols-3 gap-2">
+        <div className="grid grid-cols-3 gap-2" data-tour="cp-stats">
           <StatTile variant="onNavy" value={stats.passed} label="Passed" />
           <StatTile variant="onNavy" value={currentRace?.bibsOnTheDay && !runners.some(r => !r.notInSetup) ? '—' : stats.toCome} label="Still to come" />
           <StatTile variant="gold" value={toCall} label="To call in" />
@@ -177,13 +178,15 @@ const CheckpointView = ({ onExitAttempt, setHasUnsavedChanges }) => {
           )}
           <HeaderIcon label="Transfer Data" Icon={ArrowsRightLeftIcon} onClick={() => navigate(`/checkpoint/${checkpointId}/transfer`)} />
           <HeaderIcon label="Export Results" Icon={ArrowDownTrayIcon} onClick={() => setShowExportModal(true)} />
+          <HeaderIcon label="Tour" Icon={QuestionMarkCircleIcon} onClick={() => startTour('checkpoint')} />
         </div>
         {role === 'marker' && header.body}
       </AppBar>
 
       {role === 'marker' ? (
         <>
-          <main className="flex-1 overflow-y-auto max-w-3xl w-full mx-auto" data-screenshot-target>
+          <main className="flex-1 overflow-y-auto max-w-3xl w-full mx-auto" data-screenshot-target
+            data-tour={activeTab === 'mark-off' ? 'cp-grid' : undefined}>
             {activeTab === 'mark-off' && <RunnerGrid />}
             {activeTab === 'callout' && <CalloutSheet onReadOut={() => setReadOut(true)} />}
             {activeTab === 'overview' && <CheckpointOverview />}
