@@ -75,8 +75,11 @@ const RaceOverview = () => {
     return base;
   })();
 
+  // Starting the checkpoint operation here made this page's race-maintenance
+  // route redirect to "/checkpoint" (then home) before the navigate landed.
+  // CheckpointView starts the operation itself once it mounts.
   const handleGoToCheckpoint = (checkpointNumber) => {
-    startOperation(MODULE_TYPES.CHECKPOINT);
+    endOperation();
     navigate(`/checkpoint/${checkpointNumber}`);
   };
 
