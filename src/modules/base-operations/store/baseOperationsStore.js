@@ -7,6 +7,7 @@ import { BaseOperationsRepository } from '../services/BaseOperationsRepository';
 import { getRunnerTotal } from '../../../utils/raceStatistics';
 import TimeUtils from '../../../services/timeUtils.js';
 import { fieldNumbers } from '../services/field.js';
+import { useRaceStore } from '../../../store/useRaceStore.js';
 
 /** Race ids are numeric in IndexedDB; tests and old state may hold strings. */
 const raceKeyOf = (id) => (Number.isFinite(Number(id)) ? Number(id) : id);
@@ -161,6 +162,10 @@ const useBaseOperationsStore = create(
             soft('crew vehicles', () => repo.getCrewVehicles(raceKey)),
             soft('base edits', () => repo.getBaseEdits(raceKey)),
           ]);
+          // Write-through (#18): every base mutation ends here, so re-derive the
+          // shared runners.status once for the race. Never throws.
+          // ponytail: whole-race read each refresh; pass the touched bibs if this shows up on 1000+ runner races
+          await useRaceStore.getState().syncRunnerStatuses(raceKey);
           const stats = get().calculateStats(runners);
 
           // Compute per-wave breakdown if the race has multiple batches

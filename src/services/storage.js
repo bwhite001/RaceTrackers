@@ -196,6 +196,53 @@ export class StorageService {
     }
   }
 
+  /**
+   * Write-through (#18): bring the shared runners.status in line with what
+   * the checkpoint and base station tables say, so Home and anything else
+   * reading `runners` stop showing "not started". Derived, not incremental,
+   * so unmarks and undos fall back correctly:
+   *   active withdrawal or a checkpoint DNF → dnf
+   *   seen anywhere (checkpoint or base)    → passed
+   *   a checkpoint non-starter              → non-starter
+   *   otherwise                             → not-started
+   * Only rows that change are written. Bibs not in the setup are ignored.
+   * @param {number} raceId
+   * @param {number[]|null} numbers  bibs to sync; null = the whole race
+   * @returns {Promise<Map<number,string>>} bib → new status, for changed bibs
+   */
+  static async syncRunnerStatuses(raceId, numbers = null) {
+    const only = numbers ? new Set(numbers.map(Number)) : null;
+    const pick = rows => (only ? rows.filter(r => only.has(r.number ?? r.runnerNumber)) : rows);
+    const [runners, cpRows, baseRows, withdrawals] = await Promise.all([
+      db.runners.where('raceId').equals(raceId).toArray(),
+      db.checkpoint_runners.where('raceId').equals(raceId).toArray(),
+      db.base_station_runners.where('raceId').equals(raceId).toArray(),
+      db.withdrawal_records.where('raceId').equals(raceId).and(w => w.reversedAt == null).toArray(),
+    ]);
+    const SEEN = new Set(['passed', 'called-in', 'marked-off']);
+    const dnf = new Set(pick(withdrawals).map(w => w.runnerNumber));
+    const seen = new Set();
+    const dns = new Set();
+    for (const r of pick(cpRows)) {
+      if (r.status === 'dnf') dnf.add(r.number);
+      else if (SEEN.has(r.status)) seen.add(r.number);
+      else if (r.status === 'non-starter') dns.add(r.number);
+    }
+    for (const r of pick(baseRows)) if (SEEN.has(r.status)) seen.add(r.number);
+
+    const changed = new Map();
+    await db.transaction('rw', db.runners, async () => {
+      for (const runner of pick(runners)) {
+        const n = runner.number;
+        const status = dnf.has(n) ? 'dnf' : seen.has(n) ? 'passed' : dns.has(n) ? 'non-starter' : 'not-started';
+        if (runner.status === status) continue;
+        await db.runners.update(runner.id, { status, ...(status !== 'passed' && { recordedTime: null }) });
+        changed.set(n, status);
+      }
+    });
+    return changed;
+  }
+
   static async saveSetting(key, value) {
     try {
       await db.settings.put({ key, value });

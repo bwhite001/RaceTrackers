@@ -1,10 +1,19 @@
 import { BaseRepository } from '../../../shared/services/database/BaseRepository';
 import db from '../../../shared/services/database/schema';
 import TimeUtils from '../../../services/timeUtils';
+import { useRaceStore } from '../../../store/useRaceStore.js';
 
 export class CheckpointRepository extends BaseRepository {
   constructor() {
     super('checkpoint_runners');
+  }
+
+  /**
+   * Keep the shared runners table (Home, legacy views) in step with marks
+   * made here (#18). Runs after each write's own transaction; never throws.
+   */
+  _syncShared(raceId, numbers) {
+    return useRaceStore.getState().syncRunnerStatuses(raceId, numbers);
   }
 
   async getCheckpointRunners(raceId, checkpointNumber) {
@@ -107,7 +116,7 @@ export class CheckpointRepository extends BaseRepository {
     const actualTime = markOffTime || callInTime || new Date().toISOString();
     const { commonTime, commonTimeLabel } = TimeUtils.getCommonTimeLabel(actualTime);
 
-    return this.updateRunner(raceId, checkpointNumber, runnerNumber, {
+    const row = await this.updateRunner(raceId, checkpointNumber, runnerNumber, {
       status,
       actualTime,
       commonTime,
@@ -115,6 +124,8 @@ export class CheckpointRepository extends BaseRepository {
       markOffTime: actualTime, // keep for back-compat
       callInTime: callInTime || null
     });
+    await this._syncShared(raceId, [runnerNumber]);
+    return row;
   }
 
   async bulkMarkRunners(raceId, checkpointNumber, runnerNumbers, callInTime = null, markOffTime = null, status = 'passed') {
@@ -134,6 +145,7 @@ export class CheckpointRepository extends BaseRepository {
           });
         }
       });
+      await this._syncShared(raceId, runnerNumbers);
     } catch (error) {
       console.error('Error bulk marking checkpoint runners:', error);
       throw new Error('Failed to bulk mark checkpoint runners');
@@ -197,6 +209,7 @@ export class CheckpointRepository extends BaseRepository {
         }
       }
     });
+    await this._syncShared(raceId, snap.map(s => s.number));
   }
 
   /** Mark bibs passed at `time` (ISO). Clears any call-in / restore state. */
@@ -226,6 +239,7 @@ export class CheckpointRepository extends BaseRepository {
         });
       }
     });
+    await this._syncShared(raceId, numbers);
   }
 
   /**
@@ -282,6 +296,7 @@ export class CheckpointRepository extends BaseRepository {
       unmarkedAt: TimeUtils.getCurrentTimestamp(),
       unmarkedTime: r.actualTime ?? r.unmarkedTime ?? null,
     });
+    await this._syncShared(raceId, [number]);
   }
 
   /** Mark bibs as copied by base (or undo that). Clears the correction flag. */
@@ -352,6 +367,7 @@ export class CheckpointRepository extends BaseRepository {
     await this.updateRunner(raceId, checkpointNumber, number, {
       status, calledIn: false, correction: false,
     });
+    await this._syncShared(raceId, [number]);
   }
 
   /**
@@ -361,19 +377,18 @@ export class CheckpointRepository extends BaseRepository {
   async clearOut(raceId, checkpointNumber, number) {
     const r = await this._get(raceId, checkpointNumber, number);
     if (!r) return;
-    if (r.actualTime) {
-      await this.update(r.id, { status: 'passed', calledIn: false, correction: false });
-      return;
-    }
-    await this.update(r.id, {
-      status: 'not-started',
-      commonTime: null,
-      commonTimeLabel: null,
-      markOffTime: null,
-      calledIn: false,
-      callInTime: null,
-      correction: false,
-    });
+    await this.update(r.id, r.actualTime
+      ? { status: 'passed', calledIn: false, correction: false }
+      : {
+        status: 'not-started',
+        commonTime: null,
+        commonTimeLabel: null,
+        markOffTime: null,
+        calledIn: false,
+        callInTime: null,
+        correction: false,
+      });
+    await this._syncShared(raceId, [number]);
   }
 
   // ── Read-out progress (resume an interrupted read) ───────────────────────

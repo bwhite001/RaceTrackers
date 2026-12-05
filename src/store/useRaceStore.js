@@ -229,6 +229,26 @@ export const useRaceStore = create(
                 }
             },
 
+            /**
+             * Write-through from the checkpoint and base station modules
+             * (#18): re-derive runners.status for these bibs and patch the
+             * in-memory table if it's this race. Never throws: a failed sync
+             * must not fail the mark that triggered it.
+             */
+            syncRunnerStatuses: async (raceId, numbers = null) => {
+                try {
+                    const changed = await StorageService.syncRunnerStatuses(raceId, numbers);
+                    if (!changed.size || get().currentRaceId != raceId) return;
+                    set({
+                        runners: get().runners.map((r) =>
+                            changed.has(r.number) ? { ...r, status: changed.get(r.number) } : r
+                        ),
+                    });
+                } catch (error) {
+                    console.warn('Runner status write-through failed', error);
+                }
+            },
+
             bulkMarkRunners: async (
                 runnerNumbers,
                 status,
