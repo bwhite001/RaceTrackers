@@ -8,66 +8,6 @@
 
 Use these steps to create and manage races. This section covers the full setup wizard, runner ranges, checkpoints, waves, and the race overview.
 
-### Race management page lists created races
-
-The Race Management page is the race director's central hub where all races are listed. This test confirms that a race created earlier in the test suite appears on that page.
-
-**Race Management — page lists all created races**
-
-![Race Management — page lists all created races](assets/race-management-page-lists-created-races-step-01.jpg)
-
-### Clicking a race opens its overview
-
-When the race director clicks on a race in the management list, they should be taken to that race's overview page where they can see all the details. This test confirms that navigation works correctly.
-
-**Race Management — page with race listed**
-
-![Race Management — page with race listed](assets/clicking-a-race-opens-its-overview-step-01.jpg)
-
-**Race card — click race name to open overview**
-
-![Race card — click race name to open overview](assets/clicking-a-race-opens-its-overview-step-02.jpg)
-
-**Race overview — name and details visible**
-
-![Race overview — name and details visible](assets/clicking-a-race-opens-its-overview-step-03.jpg)
-
-### Creates a second race from the management page
-
-A race director creates a second race directly from the management screen, going through the full two-step setup wizard (race details, then runner ranges) and landing on the new race's overview page.
-
-**Race Management — tap Create New Race button**
-
-![Race Management — tap Create New Race button](assets/creates-a-second-race-from-the-management-page-step-01.jpg)
-
-**Step 1 of 4 — Template: choose Start from Scratch**
-
-![Step 1 of 4 — Template: choose Start from Scratch](assets/creates-a-second-race-from-the-management-page-step-02.jpg)
-
-**Step 2 of 4 — Race Details: enter name, date, start time**
-
-![Step 2 of 4 — Race Details: enter name, date, start time](assets/creates-a-second-race-from-the-management-page-step-03.jpg)
-
-**Step 3 of 4 — Runner Setup: add bib range 500–503**
-
-![Step 3 of 4 — Runner Setup: add bib range 500–503](assets/creates-a-second-race-from-the-management-page-step-04.jpg)
-
-**Waves, course map and checkpoint links — accept the defaults to create the race**
-
-![Waves, course map and checkpoint links — accept the defaults to create the race](assets/creates-a-second-race-from-the-management-page-step-05.jpg)
-
-**Race overview — second race created successfully**
-
-![Race overview — second race created successfully](assets/creates-a-second-race-from-the-management-page-step-06.jpg)
-
-### Race overview shows correct runner and checkpoint counts
-
-After creating a race with runner bib numbers 400 to 405 (6 runners) and 2 checkpoints, the race overview page should display "6" as the runner count and "2" as the checkpoint count — no more, no less.
-
-**Race overview — runner count 6 and checkpoint count 2 shown**
-
-![Race overview — runner count 6 and checkpoint count 2 shown](assets/race-overview-shows-correct-runner-and-checkpoint-counts-step-01.jpg)
-
 ### Creates a new race from scratch and verifies the overview
 
 A race director fills in all the details needed to create a brand-new race — the race name, date, start time, how many checkpoints there are, and the range of runner bib numbers. Once saved, the race overview page should correctly display the race name, list every checkpoint, and show the right number of registered runners.
@@ -135,6 +75,66 @@ If a race director fills in the race name and other details on Step 2 of 4 (Race
 **Step 2 of 4 — Race Details: data preserved after Back**
 
 ![Step 2 of 4 — Race Details: data preserved after Back](assets/back-button-on-step-2-returns-to-race-details-with-data-preserved-step-04.jpg)
+
+### Race management page lists created races
+
+The Race Management page is the race director's central hub where all races are listed. This test confirms that a race created earlier in the test suite appears on that page.
+
+**Race Management — page lists all created races**
+
+![Race Management — page lists all created races](assets/race-management-page-lists-created-races-step-01.jpg)
+
+### Clicking a race opens its overview
+
+When the race director clicks on a race in the management list, they should be taken to that race's overview page where they can see all the details. This test confirms that navigation works correctly.
+
+**Race Management — page with race listed**
+
+![Race Management — page with race listed](assets/clicking-a-race-opens-its-overview-step-01.jpg)
+
+**Race card — click race name to open overview**
+
+![Race card — click race name to open overview](assets/clicking-a-race-opens-its-overview-step-02.jpg)
+
+**Race overview — name and details visible**
+
+![Race overview — name and details visible](assets/clicking-a-race-opens-its-overview-step-03.jpg)
+
+### Creates a second race from the management page
+
+A race director creates a second race directly from the management screen, going through the full two-step setup wizard (race details, then runner ranges) and landing on the new race's overview page.
+
+**Race Management — tap Create New Race button**
+
+![Race Management — tap Create New Race button](assets/creates-a-second-race-from-the-management-page-step-01.jpg)
+
+**Step 1 of 4 — Template: choose Start from Scratch**
+
+![Step 1 of 4 — Template: choose Start from Scratch](assets/creates-a-second-race-from-the-management-page-step-02.jpg)
+
+**Step 2 of 4 — Race Details: enter name, date, start time**
+
+![Step 2 of 4 — Race Details: enter name, date, start time](assets/creates-a-second-race-from-the-management-page-step-03.jpg)
+
+**Step 3 of 4 — Runner Setup: add bib range 500–503**
+
+![Step 3 of 4 — Runner Setup: add bib range 500–503](assets/creates-a-second-race-from-the-management-page-step-04.jpg)
+
+**Waves, course map and checkpoint links — accept the defaults to create the race**
+
+![Waves, course map and checkpoint links — accept the defaults to create the race](assets/creates-a-second-race-from-the-management-page-step-05.jpg)
+
+**Race overview — second race created successfully**
+
+![Race overview — second race created successfully](assets/creates-a-second-race-from-the-management-page-step-06.jpg)
+
+### Race overview shows correct runner and checkpoint counts
+
+After creating a race with runner bib numbers 400 to 405 (6 runners) and 2 checkpoints, the race overview page should display "6" as the runner count and "2" as the checkpoint count — no more, no less.
+
+**Race overview — runner count 6 and checkpoint count 2 shown**
+
+![Race overview — runner count 6 and checkpoint count 2 shown](assets/race-overview-shows-correct-runner-and-checkpoint-counts-step-01.jpg)
 
 ### Runner name/gender section appears after adding a range
 
@@ -280,29 +280,25 @@ A race director can give each wave a custom name (e.g. "Wave B") and a specific 
 
 ![Import the entry list — Race No, Name and Wave are picked up on their own](assets/an-11-km-field-seen-only-at-cp4-is-not-missed-at-cp1-to-cp3-step-01.jpg)
 
-**Race details — four checkpoints**
-
-![Race details — four checkpoints](assets/an-11-km-field-seen-only-at-cp4-is-not-missed-at-cp1-to-cp3-step-02.jpg)
-
 **Edit race — CP1 to CP3 see the two 22 km waves only**
 
-![Edit race — CP1 to CP3 see the two 22 km waves only](assets/an-11-km-field-seen-only-at-cp4-is-not-missed-at-cp1-to-cp3-step-03.jpg)
+![Edit race — CP1 to CP3 see the two 22 km waves only](assets/an-11-km-field-seen-only-at-cp4-is-not-missed-at-cp1-to-cp3-step-02.jpg)
 
 **Base hears CP4 — 11 km bib 150 is not "Not seen CP3"; 22 km bib 10 is**
 
-![Base hears CP4 — 11 km bib 150 is not "Not seen CP3"; 22 km bib 10 is](assets/an-11-km-field-seen-only-at-cp4-is-not-missed-at-cp1-to-cp3-step-04.jpg)
+![Base hears CP4 — 11 km bib 150 is not "Not seen CP3"; 22 km bib 10 is](assets/an-11-km-field-seen-only-at-cp4-is-not-missed-at-cp1-to-cp3-step-03.jpg)
 
 **Board — CP1 to CP3 have nobody missed except the 22 km runner**
 
-![Board — CP1 to CP3 have nobody missed except the 22 km runner](assets/an-11-km-field-seen-only-at-cp4-is-not-missed-at-cp1-to-cp3-step-05.jpg)
+![Board — CP1 to CP3 have nobody missed except the 22 km runner](assets/an-11-km-field-seen-only-at-cp4-is-not-missed-at-cp1-to-cp3-step-04.jpg)
 
 **Stand-down check CP1 — the 11 km runner is not on it**
 
-![Stand-down check CP1 — the 11 km runner is not on it](assets/an-11-km-field-seen-only-at-cp4-is-not-missed-at-cp1-to-cp3-step-06.jpg)
+![Stand-down check CP1 — the 11 km runner is not on it](assets/an-11-km-field-seen-only-at-cp4-is-not-missed-at-cp1-to-cp3-step-05.jpg)
 
 **Overview — 22 km and 11 km leaders ranked apart, with the time at their last checkpoint**
 
-![Overview — 22 km and 11 km leaders ranked apart, with the time at their last checkpoint](assets/an-11-km-field-seen-only-at-cp4-is-not-missed-at-cp1-to-cp3-step-07.jpg)
+![Overview — 22 km and 11 km leaders ranked apart, with the time at their last checkpoint](assets/an-11-km-field-seen-only-at-cp4-is-not-missed-at-cp1-to-cp3-step-06.jpg)
 
 ## Running a Checkpoint
 
@@ -404,13 +400,9 @@ At the end of a checkpoint shift, a volunteer may need to export their recorded 
 
 From the race overview, a race director can jump straight to any checkpoint's live mark-off screen. This test clicks the Checkpoint 1 link and confirms the checkpoint mark-off screen opens.
 
-**Navigate directly to checkpoint 1**
-
-![Navigate directly to checkpoint 1](assets/navigates-from-race-overview-to-a-checkpoint-step-01.jpg)
-
 **Checkpoint view — mark-off screen for CP1 open**
 
-![Checkpoint view — mark-off screen for CP1 open](assets/navigates-from-race-overview-to-a-checkpoint-step-02.jpg)
+![Checkpoint view — mark-off screen for CP1 open](assets/navigates-from-race-overview-to-a-checkpoint-step-01.jpg)
 
 ### Callout sheet tab shows runners who passed but not called in
 
@@ -1132,18 +1124,6 @@ Base keeps the race-wide out list. Mark runners DNF or DNS in bulk by typing or 
 
 Overdue runners, who is still on course, times by checkpoint and the call log — each as CSV or print. Needs attention lists duplicates, out-of-order times, skipped checkpoints, sightings after DNF / DNS, unknown bibs and impossible pace; resolve each in place, with Undo.
 
-### Matrix keeps times for DNS runners
-
-
-
-**Mark 101 DNS (it was seen — flagged, applied anyway)**
-
-![Mark 101 DNS (it was seen — flagged, applied anyway)](assets/matrix-keeps-times-for-dns-runners-step-01.jpg)
-
-**Times by checkpoint — times kept, DNS in the Status column, CSV matches**
-
-![Times by checkpoint — times kept, DNS in the Status column, CSV matches](assets/matrix-keeps-times-for-dns-runners-step-02.jpg)
-
 ### Base resolves a duplicate and an out-of-order time until checks are clear
 
 
@@ -1183,6 +1163,18 @@ Overdue runners, who is still on course, times by checkpoint and the call log �
 **Call log — calls and numbers per checkpoint; CSV available**
 
 ![Call log — calls and numbers per checkpoint; CSV available](assets/base-reports-show-still-on-course-times-by-checkpoint-and-the-call-log-step-03.jpg)
+
+### Matrix keeps times for DNS runners
+
+
+
+**Mark 101 DNS (it was seen — flagged, applied anyway)**
+
+![Mark 101 DNS (it was seen — flagged, applied anyway)](assets/matrix-keeps-times-for-dns-runners-step-01.jpg)
+
+**Times by checkpoint — times kept, DNS in the Status column, CSV matches**
+
+![Times by checkpoint — times kept, DNS in the Status column, CSV matches](assets/matrix-keeps-times-for-dns-runners-step-02.jpg)
 
 ### Reports undo stays with its list and says what it undoes
 
@@ -1415,54 +1407,6 @@ Type the checkpoint, Enter, the time, Enter, then each number followed by Enter.
 
 Nothing changes on air: the radio procedure is the same.
 
-### Base lists who is missing at a checkpoint and who is out
-
-
-
-**The board shows how many are still to come at each checkpoint**
-
-![The board shows how many are still to come at each checkpoint](assets/base-lists-who-is-missing-at-a-checkpoint-and-who-is-out-step-01.jpg)
-
-**Alt+G with CP2 open — Missing at CP2, every bib on its own row**
-
-![Alt+G with CP2 open — Missing at CP2, every bib on its own row](assets/base-lists-who-is-missing-at-a-checkpoint-and-who-is-out-step-02.jpg)
-
-**Print view — race, checkpoint and the time printed**
-
-![Print view — race, checkpoint and the time printed](assets/base-lists-who-is-missing-at-a-checkpoint-and-who-is-out-step-03.jpg)
-
-**Alt+S — Out of the race matches the DNF / DNS tab**
-
-![Alt+S — Out of the race matches the DNF / DNS tab](assets/base-lists-who-is-missing-at-a-checkpoint-and-who-is-out-step-04.jpg)
-
-**A DNF at CP2 lowers "to come" at CP3 and Finish only**
-
-![A DNF at CP2 lowers "to come" at CP3 and Finish only](assets/base-lists-who-is-missing-at-a-checkpoint-and-who-is-out-step-05.jpg)
-
-### Base records a stopwatch finish, one time per runner
-
-
-
-**Race setup — Own time per runner at the Finish (off by default)**
-
-![Race setup — Own time per runner at the Finish (off by default)](assets/base-records-a-stopwatch-finish-one-time-per-runner-step-01.jpg)
-
-**F ⏎ time ⏎ number ⏎ — focus goes back to Time for the next runner**
-
-![F ⏎ time ⏎ number ⏎ — focus goes back to Time for the next runner](assets/base-records-a-stopwatch-finish-one-time-per-runner-step-02.jpg)
-
-**Elapsed time +1:30:15 — counted from the runner's wave start**
-
-![Elapsed time +1:30:15 — counted from the runner's wave start](assets/base-records-a-stopwatch-finish-one-time-per-runner-step-03.jpg)
-
-**Times by checkpoint shows the exact finish times, with seconds**
-
-![Times by checkpoint shows the exact finish times, with seconds](assets/base-records-a-stopwatch-finish-one-time-per-runner-step-04.jpg)
-
-**Own times off for this call — back to 5-minute blocks**
-
-![Own times off for this call — back to 5-minute blocks](assets/base-records-a-stopwatch-finish-one-time-per-runner-step-05.jpg)
-
 ### A WICEN2 operator takes calls at base from the keyboard
 
 
@@ -1523,6 +1467,54 @@ Nothing changes on air: the radio procedure is the same.
 
 ![Keys off — typing a checkpoint and Alt+U do nothing](assets/the-race-director-turns-wicen2-keys-off-in-settings-step-02.jpg)
 
+### Base lists who is missing at a checkpoint and who is out
+
+
+
+**The board shows how many are still to come at each checkpoint**
+
+![The board shows how many are still to come at each checkpoint](assets/base-lists-who-is-missing-at-a-checkpoint-and-who-is-out-step-01.jpg)
+
+**Alt+G with CP2 open — Missing at CP2, every bib on its own row**
+
+![Alt+G with CP2 open — Missing at CP2, every bib on its own row](assets/base-lists-who-is-missing-at-a-checkpoint-and-who-is-out-step-02.jpg)
+
+**Print view — race, checkpoint and the time printed**
+
+![Print view — race, checkpoint and the time printed](assets/base-lists-who-is-missing-at-a-checkpoint-and-who-is-out-step-03.jpg)
+
+**Alt+S — Out of the race matches the DNF / DNS tab**
+
+![Alt+S — Out of the race matches the DNF / DNS tab](assets/base-lists-who-is-missing-at-a-checkpoint-and-who-is-out-step-04.jpg)
+
+**A DNF at CP2 lowers "to come" at CP3 and Finish only**
+
+![A DNF at CP2 lowers "to come" at CP3 and Finish only](assets/base-lists-who-is-missing-at-a-checkpoint-and-who-is-out-step-05.jpg)
+
+### Base records a stopwatch finish, one time per runner
+
+
+
+**Race setup — Own time per runner at the Finish (off by default)**
+
+![Race setup — Own time per runner at the Finish (off by default)](assets/base-records-a-stopwatch-finish-one-time-per-runner-step-01.jpg)
+
+**F ⏎ time ⏎ number ⏎ — focus goes back to Time for the next runner**
+
+![F ⏎ time ⏎ number ⏎ — focus goes back to Time for the next runner](assets/base-records-a-stopwatch-finish-one-time-per-runner-step-02.jpg)
+
+**Elapsed time +1:30:15 — counted from the runner's wave start**
+
+![Elapsed time +1:30:15 — counted from the runner's wave start](assets/base-records-a-stopwatch-finish-one-time-per-runner-step-03.jpg)
+
+**Times by checkpoint shows the exact finish times, with seconds**
+
+![Times by checkpoint shows the exact finish times, with seconds](assets/base-records-a-stopwatch-finish-one-time-per-runner-step-04.jpg)
+
+**Own times off for this call — back to 5-minute blocks**
+
+![Own times off for this call — back to 5-minute blocks](assets/base-records-a-stopwatch-finish-one-time-per-runner-step-05.jpg)
+
 ## Guided Tours
 
 Each screen has a short click-through tour. The home tour runs on your first visit, and every tour can be replayed from Help.
@@ -1582,6 +1574,32 @@ Each screen has a short click-through tour. The home tour runs on your first vis
 ## Importing & Exporting Data
 
 Transfer race configurations and results between devices. Export from the base station header or race management page; import to restore a race.
+
+### The file backup chip
+
+Base can keep a second copy of the whole race as a file in a folder you choose (Chrome or Edge on a laptop or desktop). Tap the chip in the base header, then **Choose folder…**. After a pause in entries (30 seconds unless you change it) the race is saved there, and at least every 5 minutes while entries keep coming.
+
+- **Backed up 09:05** — the file has everything up to then.
+- **Backup due** — new entries are waiting for the next save.
+- **Gold chip** — the file backup isn't working. Nothing is lost: every entry is still saved in the browser. Only the second copy has stopped. Base keeps trying every minute and on each new entry.
+- **Backup paused — tap to allow** — Chrome needs your OK again, usually after a restart. Tap the chip.
+- **Last backup 09:05 (downloaded)** — you saved a copy through Download backup now. The chip stays gold until the folder works again.
+
+### The gold banner on Receive
+
+If the backup still fails on the second try, or a change has gone 5 minutes without being saved to the file, a gold **File backup isn't working** banner appears at the top of Receive. It never appears during a call or a correction; it waits until you press Complete or Cancel. It shows when the last backup was and what has changed since, and the cause:
+
+- **Allow** — Chrome needs permission again. Tap it, then allow access.
+- **Choose the folder again** — the folder was moved, deleted or blocked. Pick it (or a new one).
+- **Try again** — after freeing space ("This device is out of space") or for any other cause.
+- **Download backup now** — saves a copy through the browser's downloads straight away. It counts as a backup: the banner stays away until 5 minutes of new changes build up. Not offered when the device is out of space, because the download needs the same disk.
+- **Hide for 15 min** — the banner comes back after 15 minutes if the backup still isn't working. The chip stays gold.
+
+After Allow, Choose the folder again or Try again, base saves straight away.
+
+### Restoring from the file
+
+On another device: Race management → Import race → Import configuration, and choose the backup file. A file with records from a different race is refused, and nothing is restored. If the device already holds another race whose record numbers clash, the restore is refused too, so import on a cleared device.
 
 ### Export modal opens from base station header
 
@@ -1663,21 +1681,73 @@ After wiping all data from the app, this test uploads a previously exported race
 
 ![A new device restores the file — call log and DNF come back](assets/base-backs-the-race-up-to-a-folder-and-a-new-device-restores-it-step-05.jpg)
 
+### Base sees the backup has stopped, keeps working, and fixes it
+
+
+
+**Backups going to a folder — the chip says Backed up**
+
+![Backups going to a folder — the chip says Backed up](assets/base-sees-the-backup-has-stopped-keeps-working-and-fixes-it-step-01.jpg)
+
+**The folder is deleted, CP1 calls in — the chip goes gold, no banner yet**
+
+![The folder is deleted, CP1 calls in — the chip goes gold, no banner yet](assets/base-sees-the-backup-has-stopped-keeps-working-and-fixes-it-step-02.jpg)
+
+**A minute later the second try fails — the gold banner says why and how to fix it**
+
+![A minute later the second try fails — the gold banner says why and how to fix it](assets/base-sees-the-backup-has-stopped-keeps-working-and-fixes-it-step-03.jpg)
+
+**During a call or a correction the banner waits**
+
+![During a call or a correction the banner waits](assets/base-sees-the-backup-has-stopped-keeps-working-and-fixes-it-step-04.jpg)
+
+**Download backup now — counts as a backup; the chip stays gold**
+
+![Download backup now — counts as a backup; the chip stays gold](assets/base-sees-the-backup-has-stopped-keeps-working-and-fixes-it-step-05.jpg)
+
+**Choose the folder again — the backup is working and the chip clears**
+
+![Choose the folder again — the backup is working and the chip clears](assets/base-sees-the-backup-has-stopped-keeps-working-and-fixes-it-step-06.jpg)
+
 ## Navigating the App
 
 How to move between modules, what to expect on the home screen, and how the app protects active operations from accidental navigation.
+
+### Navigates from race overview to base station
+
+From the race overview, a race director can jump straight to the base station. This test clicks the Base Station button on the overview page and confirms the base station operations screen opens.
+
+**Navigate directly to base station operations**
+
+![Navigate directly to base station operations](assets/navigates-from-race-overview-to-base-station-step-01.jpg)
+
+**Base Station — operations screen open**
+
+![Base Station — operations screen open](assets/navigates-from-race-overview-to-base-station-step-02.jpg)
+
+### Home page landing shows the race management module card
+
+The Race Maintenance module card should always be visible on the home screen so race directors can always find it easily. This test simply confirms the card is present.
+
+**Home — Race Maintenance module card visible**
+
+![Home — Race Maintenance module card visible](assets/home-page-landing-shows-the-race-management-module-card-step-01.jpg)
 
 ### Shows protection modal when leaving active checkpoint operation
 
 While a checkpoint volunteer is actively recording runners, the app should warn them if they try to navigate away — for example by tapping the back button or going to a different module. This prevents accidentally losing all their recorded data. This test triggers that navigation and confirms the warning appears.
 
+**Checkpoint view — navigate directly to /checkpoint/1**
+
+![Checkpoint view — navigate directly to /checkpoint/1](assets/shows-protection-modal-when-leaving-active-checkpoint-operation-step-01.jpg)
+
 **Attempt navigation away — go to home /**
 
-![Attempt navigation away — go to home /](assets/shows-protection-modal-when-leaving-active-checkpoint-operation-step-01.jpg)
+![Attempt navigation away — go to home /](assets/shows-protection-modal-when-leaving-active-checkpoint-operation-step-02.jpg)
 
 **Protection modal — operation warning or graceful fallback**
 
-![Protection modal — operation warning or graceful fallback](assets/shows-protection-modal-when-leaving-active-checkpoint-operation-step-02.jpg)
+![Protection modal — operation warning or graceful fallback](assets/shows-protection-modal-when-leaving-active-checkpoint-operation-step-03.jpg)
 
 ### Allows navigation after confirming exit from active operation
 
@@ -1707,26 +1777,6 @@ If someone types a web address that doesn't exist in the app (perhaps a typo or 
 
 ![Unknown route — redirects to home page](assets/unknown-routes-redirect-to-home-step-01.jpg)
 
-### Navigates from race overview to base station
-
-From the race overview, a race director can jump straight to the base station. This test clicks the Base Station button on the overview page and confirms the base station operations screen opens.
-
-**Navigate directly to base station operations**
-
-![Navigate directly to base station operations](assets/navigates-from-race-overview-to-base-station-step-01.jpg)
-
-**Base Station — operations screen open**
-
-![Base Station — operations screen open](assets/navigates-from-race-overview-to-base-station-step-02.jpg)
-
-### Home page landing shows the race management module card
-
-The Race Maintenance module card should always be visible on the home screen so race directors can always find it easily. This test simply confirms the card is present.
-
-**Home — Race Maintenance module card visible**
-
-![Home — Race Maintenance module card visible](assets/home-page-landing-shows-the-race-management-module-card-step-01.jpg)
-
 ### Home shows the three roles, the current race and Scan race QR code
 
 
@@ -1742,6 +1792,14 @@ The Race Maintenance module card should always be visible on the home screen so 
 **Scan race QR code opens the import screen**
 
 ![Scan race QR code opens the import screen](assets/home-shows-the-three-roles-the-current-race-and-scan-race-qr-code-step-03.jpg)
+
+### Footer names the club
+
+
+
+**Footer — "Ipswich & District Radio Club · VK4WIP"**
+
+![Footer — "Ipswich & District Radio Club · VK4WIP"](assets/footer-names-the-club-step-01.jpg)
 
 ### Sheets trap focus and close on Escape
 
@@ -1766,14 +1824,6 @@ The Race Maintenance module card should always be visible on the home screen so 
 **Unmark — Undo shows, then goes by itself**
 
 ![Unmark — Undo shows, then goes by itself](assets/undo-bar-clears-itself-after-about-six-seconds-step-01.jpg)
-
-### Footer names the club
-
-
-
-**Footer — "Ipswich & District Radio Club · VK4WIP"**
-
-![Footer — "Ipswich & District Radio Club · VK4WIP"](assets/footer-names-the-club-step-01.jpg)
 
 ## Settings
 
@@ -1871,41 +1921,29 @@ Changes made in settings should be saved and remembered. If dark mode is turned 
 
 ![Back — returns to Settings](assets/share-race-screen-offers-qr-download-email-and-copy-step-03.jpg)
 
-### Settings cancel undoes the theme preview
-
-
-
-**Pick Dark — the page previews it; Cancel puts Light back**
-
-![Pick Dark — the page previews it; Cancel puts Light back](assets/settings-cancel-undoes-the-theme-preview-step-01.jpg)
-
-### Settings persist after reload
-
-
-
-**Reload — still Dark**
-
-![Reload — still Dark](assets/settings-persist-after-reload-step-01.jpg)
-
 ### Locked buttons look locked
 
 
 
+**Mark off — Mark is locked until a number is typed**
+
+![Mark off — Mark is locked until a number is typed](assets/locked-buttons-look-locked-step-01.jpg)
+
 **Read-out — Next is locked until every number is ticked**
 
-![Read-out — Next is locked until every number is ticked](assets/locked-buttons-look-locked-step-01.jpg)
+![Read-out — Next is locked until every number is ticked](assets/locked-buttons-look-locked-step-02.jpg)
 
 **Share race — Show full screen is locked when the race is too big for one QR**
 
-![Share race — Show full screen is locked when the race is too big for one QR](assets/locked-buttons-look-locked-step-02.jpg)
+![Share race — Show full screen is locked when the race is too big for one QR](assets/locked-buttons-look-locked-step-03.jpg)
 
 **Base Receive — Complete and At now are locked with nothing to send**
 
-![Base Receive — Complete and At now are locked with nothing to send](assets/locked-buttons-look-locked-step-03.jpg)
+![Base Receive — Complete and At now are locked with nothing to send](assets/locked-buttons-look-locked-step-04.jpg)
 
 **DNF / DNS — "Add numbers to mark" is locked**
 
-![DNF / DNS — "Add numbers to mark" is locked](assets/locked-buttons-look-locked-step-04.jpg)
+![DNF / DNS — "Add numbers to mark" is locked](assets/locked-buttons-look-locked-step-05.jpg)
 
 ### Dark mode passes colour contrast
 
@@ -1938,6 +1976,22 @@ Changes made in settings should be saved and remembered. If dark mode is turned 
 **Base Receive in Sunlight**
 
 ![Base Receive in Sunlight](assets/sunlight-on-the-working-screens-step-04.jpg)
+
+### Settings cancel undoes the theme preview
+
+
+
+**Pick Dark — the page previews it; Cancel puts Light back**
+
+![Pick Dark — the page previews it; Cancel puts Light back](assets/settings-cancel-undoes-the-theme-preview-step-01.jpg)
+
+### Settings persist after reload
+
+
+
+**Reload — still Dark**
+
+![Reload — still Dark](assets/settings-persist-after-reload-step-01.jpg)
 
 ## Complete Race Walkthrough
 
@@ -1999,29 +2053,25 @@ How to operate two checkpoints at the same physical location — for example, an
 
 ![Checkpoint picker — linked pair shown as single card with link icon](assets/volunteer-operates-linked-turnaround-checkpoints-from-one-interface-step-03.jpg)
 
-**Select the linked pair — navigate to dual checkpoint view**
-
-![Select the linked pair — navigate to dual checkpoint view](assets/volunteer-operates-linked-turnaround-checkpoints-from-one-interface-step-04.jpg)
-
 **Dual view loads — CP tab switcher shows CP1 and CP4**
 
-![Dual view loads — CP tab switcher shows CP1 and CP4](assets/volunteer-operates-linked-turnaround-checkpoints-from-one-interface-step-05.jpg)
+![Dual view loads — CP tab switcher shows CP1 and CP4](assets/volunteer-operates-linked-turnaround-checkpoints-from-one-interface-step-04.jpg)
 
 **Mark runners 100 and 101 in CP1 (outbound) via quick entry**
 
-![Mark runners 100 and 101 in CP1 (outbound) via quick entry](assets/volunteer-operates-linked-turnaround-checkpoints-from-one-interface-step-06.jpg)
+![Mark runners 100 and 101 in CP1 (outbound) via quick entry](assets/volunteer-operates-linked-turnaround-checkpoints-from-one-interface-step-05.jpg)
 
 **Switch to CP4 tab — stars appear on runners 100 and 101**
 
-![Switch to CP4 tab — stars appear on runners 100 and 101](assets/volunteer-operates-linked-turnaround-checkpoints-from-one-interface-step-07.jpg)
+![Switch to CP4 tab — stars appear on runners 100 and 101](assets/volunteer-operates-linked-turnaround-checkpoints-from-one-interface-step-06.jpg)
 
 **Mark runner 100 in CP4 (return) via quick entry**
 
-![Mark runner 100 in CP4 (return) via quick entry](assets/volunteer-operates-linked-turnaround-checkpoints-from-one-interface-step-08.jpg)
+![Mark runner 100 in CP4 (return) via quick entry](assets/volunteer-operates-linked-turnaround-checkpoints-from-one-interface-step-07.jpg)
 
 **Overview tab — runner 100 shows Both, runner 101 shows CP1 Only**
 
-![Overview tab — runner 100 shows Both, runner 101 shows CP1 Only](assets/volunteer-operates-linked-turnaround-checkpoints-from-one-interface-step-09.jpg)
+![Overview tab — runner 100 shows Both, runner 101 shows CP1 Only](assets/volunteer-operates-linked-turnaround-checkpoints-from-one-interface-step-08.jpg)
 
 ## Checkpoint: Fixing Mistakes and Reading Out
 

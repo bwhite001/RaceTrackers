@@ -63,6 +63,38 @@
 <h2>Setting Up a Race</h2>
 <p class="chapter-intro">Use these steps to create and manage races. This section covers the full setup wizard, runner ranges, checkpoints, waves, and the race overview.</p>
 <section class="task">
+<h3>Creates a new race from scratch and verifies the overview</h3>
+<p class="description">A race director fills in all the details needed to create a brand-new race — the race name, date, start time, how many checkpoints there are, and the range of runner bib numbers. Once saved, the race overview page should correctly display the race name, list every checkpoint, and show the right number of registered runners.</p>
+<div class="steps">
+<div class="step"><p class="step-instruction">Home — Welcome Back screen with 3 module cards</p><img src="assets/creates-a-new-race-from-scratch-and-verifies-the-overview-step-01.jpg" alt="Home — Welcome Back screen with 3 module cards" loading="lazy"></div>
+<div class="step"><p class="step-instruction">Race Maintenance → Create New Race — setup wizard opens</p><img src="assets/creates-a-new-race-from-scratch-and-verifies-the-overview-step-02.jpg" alt="Race Maintenance → Create New Race — setup wizard opens" loading="lazy"></div>
+<div class="step"><p class="step-instruction">Step 1 of 4 — Template: choose Start from Scratch</p><img src="assets/creates-a-new-race-from-scratch-and-verifies-the-overview-step-03.jpg" alt="Step 1 of 4 — Template: choose Start from Scratch" loading="lazy"></div>
+<div class="step"><p class="step-instruction">Step 2 of 4 — Race Details: enter name, date, start time and checkpoints</p><img src="assets/creates-a-new-race-from-scratch-and-verifies-the-overview-step-04.jpg" alt="Step 2 of 4 — Race Details: enter name, date, start time and checkpoints" loading="lazy"></div>
+<div class="step"><p class="step-instruction">Step 3 of 4 — Runner Setup: add bib number range 101–115</p><img src="assets/creates-a-new-race-from-scratch-and-verifies-the-overview-step-05.jpg" alt="Step 3 of 4 — Runner Setup: add bib number range 101–115" loading="lazy"></div>
+<div class="step"><p class="step-instruction">Race overview — name, 3 checkpoints and 15 runners correct</p><img src="assets/creates-a-new-race-from-scratch-and-verifies-the-overview-step-06.jpg" alt="Race overview — name, 3 checkpoints and 15 runners correct" loading="lazy"></div>
+<div class="step"><p class="step-instruction">Home — new race listed under module cards</p><img src="assets/creates-a-new-race-from-scratch-and-verifies-the-overview-step-07.jpg" alt="Home — new race listed under module cards" loading="lazy"></div>
+</div>
+</section>
+<section class="task">
+<h3>Step indicator advances correctly through setup wizard</h3>
+<p class="description">The race creation wizard has four steps: Template, Race Details, Runner Setup, and Waves. This test checks that the progress indicator at the top updates as you advance through each step, so the race director always knows where they are in the setup process.</p>
+<div class="steps">
+<div class="step"><p class="step-instruction">Step 1 of 4 — Template: setup wizard opens</p><img src="assets/step-indicator-advances-correctly-through-setup-wizard-step-01.jpg" alt="Step 1 of 4 — Template: setup wizard opens" loading="lazy"></div>
+<div class="step"><p class="step-instruction">Step 2 of 4 — Race Details: step indicator shows step 2</p><img src="assets/step-indicator-advances-correctly-through-setup-wizard-step-02.jpg" alt="Step 2 of 4 — Race Details: step indicator shows step 2" loading="lazy"></div>
+<div class="step"><p class="step-instruction">Step 3 of 4 — Runner Setup: step indicator advances to step 3</p><img src="assets/step-indicator-advances-correctly-through-setup-wizard-step-03.jpg" alt="Step 3 of 4 — Runner Setup: step indicator advances to step 3" loading="lazy"></div>
+</div>
+</section>
+<section class="task">
+<h3>Back button on step 2 returns to race details with data preserved</h3>
+<p class="description">If a race director fills in the race name and other details on Step 2 of 4 (Race Details), moves on to Step 3 of 4 (Runner Setup), then clicks Back, all their work should still be there — the race name and other fields must not be wiped out. Nobody should have to retype information just because they went back a step.</p>
+<div class="steps">
+<div class="step"><p class="step-instruction">Step 1 of 4 — Template: choose Start from Scratch</p><img src="assets/back-button-on-step-2-returns-to-race-details-with-data-preserved-step-01.jpg" alt="Step 1 of 4 — Template: choose Start from Scratch" loading="lazy"></div>
+<div class="step"><p class="step-instruction">Step 2 of 4 — Race Details: fill in race name and details</p><img src="assets/back-button-on-step-2-returns-to-race-details-with-data-preserved-step-02.jpg" alt="Step 2 of 4 — Race Details: fill in race name and details" loading="lazy"></div>
+<div class="step"><p class="step-instruction">Step 3 of 4 — Runner Setup: navigate forward then press Back</p><img src="assets/back-button-on-step-2-returns-to-race-details-with-data-preserved-step-03.jpg" alt="Step 3 of 4 — Runner Setup: navigate forward then press Back" loading="lazy"></div>
+<div class="step"><p class="step-instruction">Step 2 of 4 — Race Details: data preserved after Back</p><img src="assets/back-button-on-step-2-returns-to-race-details-with-data-preserved-step-04.jpg" alt="Step 2 of 4 — Race Details: data preserved after Back" loading="lazy"></div>
+</div>
+</section>
+<section class="task">
 <h3>Race management page lists created races</h3>
 <p class="description">The Race Management page is the race director's central hub where all races are listed. This test confirms that a race created earlier in the test suite appears on that page.</p>
 <div class="steps">
@@ -95,38 +127,6 @@
 <p class="description">After creating a race with runner bib numbers 400 to 405 (6 runners) and 2 checkpoints, the race overview page should display &quot;6&quot; as the runner count and &quot;2&quot; as the checkpoint count — no more, no less.</p>
 <div class="steps">
 <div class="step"><p class="step-instruction">Race overview — runner count 6 and checkpoint count 2 shown</p><img src="assets/race-overview-shows-correct-runner-and-checkpoint-counts-step-01.jpg" alt="Race overview — runner count 6 and checkpoint count 2 shown" loading="lazy"></div>
-</div>
-</section>
-<section class="task">
-<h3>Creates a new race from scratch and verifies the overview</h3>
-<p class="description">A race director fills in all the details needed to create a brand-new race — the race name, date, start time, how many checkpoints there are, and the range of runner bib numbers. Once saved, the race overview page should correctly display the race name, list every checkpoint, and show the right number of registered runners.</p>
-<div class="steps">
-<div class="step"><p class="step-instruction">Home — Welcome Back screen with 3 module cards</p><img src="assets/creates-a-new-race-from-scratch-and-verifies-the-overview-step-01.jpg" alt="Home — Welcome Back screen with 3 module cards" loading="lazy"></div>
-<div class="step"><p class="step-instruction">Race Maintenance → Create New Race — setup wizard opens</p><img src="assets/creates-a-new-race-from-scratch-and-verifies-the-overview-step-02.jpg" alt="Race Maintenance → Create New Race — setup wizard opens" loading="lazy"></div>
-<div class="step"><p class="step-instruction">Step 1 of 4 — Template: choose Start from Scratch</p><img src="assets/creates-a-new-race-from-scratch-and-verifies-the-overview-step-03.jpg" alt="Step 1 of 4 — Template: choose Start from Scratch" loading="lazy"></div>
-<div class="step"><p class="step-instruction">Step 2 of 4 — Race Details: enter name, date, start time and checkpoints</p><img src="assets/creates-a-new-race-from-scratch-and-verifies-the-overview-step-04.jpg" alt="Step 2 of 4 — Race Details: enter name, date, start time and checkpoints" loading="lazy"></div>
-<div class="step"><p class="step-instruction">Step 3 of 4 — Runner Setup: add bib number range 101–115</p><img src="assets/creates-a-new-race-from-scratch-and-verifies-the-overview-step-05.jpg" alt="Step 3 of 4 — Runner Setup: add bib number range 101–115" loading="lazy"></div>
-<div class="step"><p class="step-instruction">Race overview — name, 3 checkpoints and 15 runners correct</p><img src="assets/creates-a-new-race-from-scratch-and-verifies-the-overview-step-06.jpg" alt="Race overview — name, 3 checkpoints and 15 runners correct" loading="lazy"></div>
-<div class="step"><p class="step-instruction">Home — new race listed under module cards</p><img src="assets/creates-a-new-race-from-scratch-and-verifies-the-overview-step-07.jpg" alt="Home — new race listed under module cards" loading="lazy"></div>
-</div>
-</section>
-<section class="task">
-<h3>Step indicator advances correctly through setup wizard</h3>
-<p class="description">The race creation wizard has four steps: Template, Race Details, Runner Setup, and Waves. This test checks that the progress indicator at the top updates as you advance through each step, so the race director always knows where they are in the setup process.</p>
-<div class="steps">
-<div class="step"><p class="step-instruction">Step 1 of 4 — Template: setup wizard opens</p><img src="assets/step-indicator-advances-correctly-through-setup-wizard-step-01.jpg" alt="Step 1 of 4 — Template: setup wizard opens" loading="lazy"></div>
-<div class="step"><p class="step-instruction">Step 2 of 4 — Race Details: step indicator shows step 2</p><img src="assets/step-indicator-advances-correctly-through-setup-wizard-step-02.jpg" alt="Step 2 of 4 — Race Details: step indicator shows step 2" loading="lazy"></div>
-<div class="step"><p class="step-instruction">Step 3 of 4 — Runner Setup: step indicator advances to step 3</p><img src="assets/step-indicator-advances-correctly-through-setup-wizard-step-03.jpg" alt="Step 3 of 4 — Runner Setup: step indicator advances to step 3" loading="lazy"></div>
-</div>
-</section>
-<section class="task">
-<h3>Back button on step 2 returns to race details with data preserved</h3>
-<p class="description">If a race director fills in the race name and other details on Step 2 of 4 (Race Details), moves on to Step 3 of 4 (Runner Setup), then clicks Back, all their work should still be there — the race name and other fields must not be wiped out. Nobody should have to retype information just because they went back a step.</p>
-<div class="steps">
-<div class="step"><p class="step-instruction">Step 1 of 4 — Template: choose Start from Scratch</p><img src="assets/back-button-on-step-2-returns-to-race-details-with-data-preserved-step-01.jpg" alt="Step 1 of 4 — Template: choose Start from Scratch" loading="lazy"></div>
-<div class="step"><p class="step-instruction">Step 2 of 4 — Race Details: fill in race name and details</p><img src="assets/back-button-on-step-2-returns-to-race-details-with-data-preserved-step-02.jpg" alt="Step 2 of 4 — Race Details: fill in race name and details" loading="lazy"></div>
-<div class="step"><p class="step-instruction">Step 3 of 4 — Runner Setup: navigate forward then press Back</p><img src="assets/back-button-on-step-2-returns-to-race-details-with-data-preserved-step-03.jpg" alt="Step 3 of 4 — Runner Setup: navigate forward then press Back" loading="lazy"></div>
-<div class="step"><p class="step-instruction">Step 2 of 4 — Race Details: data preserved after Back</p><img src="assets/back-button-on-step-2-returns-to-race-details-with-data-preserved-step-04.jpg" alt="Step 2 of 4 — Race Details: data preserved after Back" loading="lazy"></div>
 </div>
 </section>
 <section class="task">
@@ -213,12 +213,11 @@
 <p class="description"></p>
 <div class="steps">
 <div class="step"><p class="step-instruction">Import the entry list — Race No, Name and Wave are picked up on their own</p><img src="assets/an-11-km-field-seen-only-at-cp4-is-not-missed-at-cp1-to-cp3-step-01.jpg" alt="Import the entry list — Race No, Name and Wave are picked up on their own" loading="lazy"></div>
-<div class="step"><p class="step-instruction">Race details — four checkpoints</p><img src="assets/an-11-km-field-seen-only-at-cp4-is-not-missed-at-cp1-to-cp3-step-02.jpg" alt="Race details — four checkpoints" loading="lazy"></div>
-<div class="step"><p class="step-instruction">Edit race — CP1 to CP3 see the two 22 km waves only</p><img src="assets/an-11-km-field-seen-only-at-cp4-is-not-missed-at-cp1-to-cp3-step-03.jpg" alt="Edit race — CP1 to CP3 see the two 22 km waves only" loading="lazy"></div>
-<div class="step"><p class="step-instruction">Base hears CP4 — 11 km bib 150 is not &quot;Not seen CP3&quot;; 22 km bib 10 is</p><img src="assets/an-11-km-field-seen-only-at-cp4-is-not-missed-at-cp1-to-cp3-step-04.jpg" alt="Base hears CP4 — 11 km bib 150 is not &quot;Not seen CP3&quot;; 22 km bib 10 is" loading="lazy"></div>
-<div class="step"><p class="step-instruction">Board — CP1 to CP3 have nobody missed except the 22 km runner</p><img src="assets/an-11-km-field-seen-only-at-cp4-is-not-missed-at-cp1-to-cp3-step-05.jpg" alt="Board — CP1 to CP3 have nobody missed except the 22 km runner" loading="lazy"></div>
-<div class="step"><p class="step-instruction">Stand-down check CP1 — the 11 km runner is not on it</p><img src="assets/an-11-km-field-seen-only-at-cp4-is-not-missed-at-cp1-to-cp3-step-06.jpg" alt="Stand-down check CP1 — the 11 km runner is not on it" loading="lazy"></div>
-<div class="step"><p class="step-instruction">Overview — 22 km and 11 km leaders ranked apart, with the time at their last checkpoint</p><img src="assets/an-11-km-field-seen-only-at-cp4-is-not-missed-at-cp1-to-cp3-step-07.jpg" alt="Overview — 22 km and 11 km leaders ranked apart, with the time at their last checkpoint" loading="lazy"></div>
+<div class="step"><p class="step-instruction">Edit race — CP1 to CP3 see the two 22 km waves only</p><img src="assets/an-11-km-field-seen-only-at-cp4-is-not-missed-at-cp1-to-cp3-step-02.jpg" alt="Edit race — CP1 to CP3 see the two 22 km waves only" loading="lazy"></div>
+<div class="step"><p class="step-instruction">Base hears CP4 — 11 km bib 150 is not &quot;Not seen CP3&quot;; 22 km bib 10 is</p><img src="assets/an-11-km-field-seen-only-at-cp4-is-not-missed-at-cp1-to-cp3-step-03.jpg" alt="Base hears CP4 — 11 km bib 150 is not &quot;Not seen CP3&quot;; 22 km bib 10 is" loading="lazy"></div>
+<div class="step"><p class="step-instruction">Board — CP1 to CP3 have nobody missed except the 22 km runner</p><img src="assets/an-11-km-field-seen-only-at-cp4-is-not-missed-at-cp1-to-cp3-step-04.jpg" alt="Board — CP1 to CP3 have nobody missed except the 22 km runner" loading="lazy"></div>
+<div class="step"><p class="step-instruction">Stand-down check CP1 — the 11 km runner is not on it</p><img src="assets/an-11-km-field-seen-only-at-cp4-is-not-missed-at-cp1-to-cp3-step-05.jpg" alt="Stand-down check CP1 — the 11 km runner is not on it" loading="lazy"></div>
+<div class="step"><p class="step-instruction">Overview — 22 km and 11 km leaders ranked apart, with the time at their last checkpoint</p><img src="assets/an-11-km-field-seen-only-at-cp4-is-not-missed-at-cp1-to-cp3-step-06.jpg" alt="Overview — 22 km and 11 km leaders ranked apart, with the time at their last checkpoint" loading="lazy"></div>
 </div>
 </section>
 </div>
@@ -282,8 +281,7 @@
 <h3>Navigates from race overview to a checkpoint</h3>
 <p class="description">From the race overview, a race director can jump straight to any checkpoint's live mark-off screen. This test clicks the Checkpoint 1 link and confirms the checkpoint mark-off screen opens.</p>
 <div class="steps">
-<div class="step"><p class="step-instruction">Navigate directly to checkpoint 1</p><img src="assets/navigates-from-race-overview-to-a-checkpoint-step-01.jpg" alt="Navigate directly to checkpoint 1" loading="lazy"></div>
-<div class="step"><p class="step-instruction">Checkpoint view — mark-off screen for CP1 open</p><img src="assets/navigates-from-race-overview-to-a-checkpoint-step-02.jpg" alt="Checkpoint view — mark-off screen for CP1 open" loading="lazy"></div>
+<div class="step"><p class="step-instruction">Checkpoint view — mark-off screen for CP1 open</p><img src="assets/navigates-from-race-overview-to-a-checkpoint-step-01.jpg" alt="Checkpoint view — mark-off screen for CP1 open" loading="lazy"></div>
 </div>
 </section>
 <section class="task">
@@ -734,14 +732,6 @@
 <h2>Base Station: Reports and Data Checks</h2>
 <p class="chapter-intro">Overdue runners, who is still on course, times by checkpoint and the call log — each as CSV or print. Needs attention lists duplicates, out-of-order times, skipped checkpoints, sightings after DNF / DNS, unknown bibs and impossible pace; resolve each in place, with Undo.</p>
 <section class="task">
-<h3>Matrix keeps times for DNS runners</h3>
-<p class="description"></p>
-<div class="steps">
-<div class="step"><p class="step-instruction">Mark 101 DNS (it was seen — flagged, applied anyway)</p><img src="assets/matrix-keeps-times-for-dns-runners-step-01.jpg" alt="Mark 101 DNS (it was seen — flagged, applied anyway)" loading="lazy"></div>
-<div class="step"><p class="step-instruction">Times by checkpoint — times kept, DNS in the Status column, CSV matches</p><img src="assets/matrix-keeps-times-for-dns-runners-step-02.jpg" alt="Times by checkpoint — times kept, DNS in the Status column, CSV matches" loading="lazy"></div>
-</div>
-</section>
-<section class="task">
 <h3>Base resolves a duplicate and an out-of-order time until checks are clear</h3>
 <p class="description"></p>
 <div class="steps">
@@ -759,6 +749,14 @@
 <div class="step"><p class="step-instruction">Still on course — grouped by last checkpoint passed</p><img src="assets/base-reports-show-still-on-course-times-by-checkpoint-and-the-call-log-step-01.jpg" alt="Still on course — grouped by last checkpoint passed" loading="lazy"></div>
 <div class="step"><p class="step-instruction">Times by checkpoint — one row per bib, CP1 … Finish</p><img src="assets/base-reports-show-still-on-course-times-by-checkpoint-and-the-call-log-step-02.jpg" alt="Times by checkpoint — one row per bib, CP1 … Finish" loading="lazy"></div>
 <div class="step"><p class="step-instruction">Call log — calls and numbers per checkpoint; CSV available</p><img src="assets/base-reports-show-still-on-course-times-by-checkpoint-and-the-call-log-step-03.jpg" alt="Call log — calls and numbers per checkpoint; CSV available" loading="lazy"></div>
+</div>
+</section>
+<section class="task">
+<h3>Matrix keeps times for DNS runners</h3>
+<p class="description"></p>
+<div class="steps">
+<div class="step"><p class="step-instruction">Mark 101 DNS (it was seen — flagged, applied anyway)</p><img src="assets/matrix-keeps-times-for-dns-runners-step-01.jpg" alt="Mark 101 DNS (it was seen — flagged, applied anyway)" loading="lazy"></div>
+<div class="step"><p class="step-instruction">Times by checkpoint — times kept, DNS in the Status column, CSV matches</p><img src="assets/matrix-keeps-times-for-dns-runners-step-02.jpg" alt="Times by checkpoint — times kept, DNS in the Status column, CSV matches" loading="lazy"></div>
 </div>
 </section>
 <section class="task">
@@ -876,28 +874,6 @@
 <p>Nothing changes on air: the radio procedure is the same.</p>
 </section>
 <section class="task">
-<h3>Base lists who is missing at a checkpoint and who is out</h3>
-<p class="description"></p>
-<div class="steps">
-<div class="step"><p class="step-instruction">The board shows how many are still to come at each checkpoint</p><img src="assets/base-lists-who-is-missing-at-a-checkpoint-and-who-is-out-step-01.jpg" alt="The board shows how many are still to come at each checkpoint" loading="lazy"></div>
-<div class="step"><p class="step-instruction">Alt+G with CP2 open — Missing at CP2, every bib on its own row</p><img src="assets/base-lists-who-is-missing-at-a-checkpoint-and-who-is-out-step-02.jpg" alt="Alt+G with CP2 open — Missing at CP2, every bib on its own row" loading="lazy"></div>
-<div class="step"><p class="step-instruction">Print view — race, checkpoint and the time printed</p><img src="assets/base-lists-who-is-missing-at-a-checkpoint-and-who-is-out-step-03.jpg" alt="Print view — race, checkpoint and the time printed" loading="lazy"></div>
-<div class="step"><p class="step-instruction">Alt+S — Out of the race matches the DNF / DNS tab</p><img src="assets/base-lists-who-is-missing-at-a-checkpoint-and-who-is-out-step-04.jpg" alt="Alt+S — Out of the race matches the DNF / DNS tab" loading="lazy"></div>
-<div class="step"><p class="step-instruction">A DNF at CP2 lowers &quot;to come&quot; at CP3 and Finish only</p><img src="assets/base-lists-who-is-missing-at-a-checkpoint-and-who-is-out-step-05.jpg" alt="A DNF at CP2 lowers &quot;to come&quot; at CP3 and Finish only" loading="lazy"></div>
-</div>
-</section>
-<section class="task">
-<h3>Base records a stopwatch finish, one time per runner</h3>
-<p class="description"></p>
-<div class="steps">
-<div class="step"><p class="step-instruction">Race setup — Own time per runner at the Finish (off by default)</p><img src="assets/base-records-a-stopwatch-finish-one-time-per-runner-step-01.jpg" alt="Race setup — Own time per runner at the Finish (off by default)" loading="lazy"></div>
-<div class="step"><p class="step-instruction">F ⏎ time ⏎ number ⏎ — focus goes back to Time for the next runner</p><img src="assets/base-records-a-stopwatch-finish-one-time-per-runner-step-02.jpg" alt="F ⏎ time ⏎ number ⏎ — focus goes back to Time for the next runner" loading="lazy"></div>
-<div class="step"><p class="step-instruction">Elapsed time +1:30:15 — counted from the runner's wave start</p><img src="assets/base-records-a-stopwatch-finish-one-time-per-runner-step-03.jpg" alt="Elapsed time +1:30:15 — counted from the runner's wave start" loading="lazy"></div>
-<div class="step"><p class="step-instruction">Times by checkpoint shows the exact finish times, with seconds</p><img src="assets/base-records-a-stopwatch-finish-one-time-per-runner-step-04.jpg" alt="Times by checkpoint shows the exact finish times, with seconds" loading="lazy"></div>
-<div class="step"><p class="step-instruction">Own times off for this call — back to 5-minute blocks</p><img src="assets/base-records-a-stopwatch-finish-one-time-per-runner-step-05.jpg" alt="Own times off for this call — back to 5-minute blocks" loading="lazy"></div>
-</div>
-</section>
-<section class="task">
 <h3>A WICEN2 operator takes calls at base from the keyboard</h3>
 <p class="description"></p>
 <div class="steps">
@@ -920,6 +896,28 @@
 <div class="steps">
 <div class="step"><p class="step-instruction">Settings › WICEN2 keyboard shortcuts off</p><img src="assets/the-race-director-turns-wicen2-keys-off-in-settings-step-01.jpg" alt="Settings › WICEN2 keyboard shortcuts off" loading="lazy"></div>
 <div class="step"><p class="step-instruction">Keys off — typing a checkpoint and Alt+U do nothing</p><img src="assets/the-race-director-turns-wicen2-keys-off-in-settings-step-02.jpg" alt="Keys off — typing a checkpoint and Alt+U do nothing" loading="lazy"></div>
+</div>
+</section>
+<section class="task">
+<h3>Base lists who is missing at a checkpoint and who is out</h3>
+<p class="description"></p>
+<div class="steps">
+<div class="step"><p class="step-instruction">The board shows how many are still to come at each checkpoint</p><img src="assets/base-lists-who-is-missing-at-a-checkpoint-and-who-is-out-step-01.jpg" alt="The board shows how many are still to come at each checkpoint" loading="lazy"></div>
+<div class="step"><p class="step-instruction">Alt+G with CP2 open — Missing at CP2, every bib on its own row</p><img src="assets/base-lists-who-is-missing-at-a-checkpoint-and-who-is-out-step-02.jpg" alt="Alt+G with CP2 open — Missing at CP2, every bib on its own row" loading="lazy"></div>
+<div class="step"><p class="step-instruction">Print view — race, checkpoint and the time printed</p><img src="assets/base-lists-who-is-missing-at-a-checkpoint-and-who-is-out-step-03.jpg" alt="Print view — race, checkpoint and the time printed" loading="lazy"></div>
+<div class="step"><p class="step-instruction">Alt+S — Out of the race matches the DNF / DNS tab</p><img src="assets/base-lists-who-is-missing-at-a-checkpoint-and-who-is-out-step-04.jpg" alt="Alt+S — Out of the race matches the DNF / DNS tab" loading="lazy"></div>
+<div class="step"><p class="step-instruction">A DNF at CP2 lowers &quot;to come&quot; at CP3 and Finish only</p><img src="assets/base-lists-who-is-missing-at-a-checkpoint-and-who-is-out-step-05.jpg" alt="A DNF at CP2 lowers &quot;to come&quot; at CP3 and Finish only" loading="lazy"></div>
+</div>
+</section>
+<section class="task">
+<h3>Base records a stopwatch finish, one time per runner</h3>
+<p class="description"></p>
+<div class="steps">
+<div class="step"><p class="step-instruction">Race setup — Own time per runner at the Finish (off by default)</p><img src="assets/base-records-a-stopwatch-finish-one-time-per-runner-step-01.jpg" alt="Race setup — Own time per runner at the Finish (off by default)" loading="lazy"></div>
+<div class="step"><p class="step-instruction">F ⏎ time ⏎ number ⏎ — focus goes back to Time for the next runner</p><img src="assets/base-records-a-stopwatch-finish-one-time-per-runner-step-02.jpg" alt="F ⏎ time ⏎ number ⏎ — focus goes back to Time for the next runner" loading="lazy"></div>
+<div class="step"><p class="step-instruction">Elapsed time +1:30:15 — counted from the runner's wave start</p><img src="assets/base-records-a-stopwatch-finish-one-time-per-runner-step-03.jpg" alt="Elapsed time +1:30:15 — counted from the runner's wave start" loading="lazy"></div>
+<div class="step"><p class="step-instruction">Times by checkpoint shows the exact finish times, with seconds</p><img src="assets/base-records-a-stopwatch-finish-one-time-per-runner-step-04.jpg" alt="Times by checkpoint shows the exact finish times, with seconds" loading="lazy"></div>
+<div class="step"><p class="step-instruction">Own times off for this call — back to 5-minute blocks</p><img src="assets/base-records-a-stopwatch-finish-one-time-per-runner-step-05.jpg" alt="Own times off for this call — back to 5-minute blocks" loading="lazy"></div>
 </div>
 </section>
 </div>
@@ -958,6 +956,29 @@
 <div id="import-export">
 <h2>Importing & Exporting Data</h2>
 <p class="chapter-intro">Transfer race configurations and results between devices. Export from the base station header or race management page; import to restore a race.</p>
+<section class="task radio">
+<h3>The file backup chip</h3>
+<p>Base can keep a second copy of the whole race as a file in a folder you choose (Chrome or Edge on a laptop or desktop). Tap the chip in the base header, then <strong>Choose folder…</strong>. After a pause in entries (30 seconds unless you change it) the race is saved there, and at least every 5 minutes while entries keep coming.</p>
+<ul>
+<li><strong>Backed up 09:05</strong> — the file has everything up to then.</li>
+<li><strong>Backup due</strong> — new entries are waiting for the next save.</li>
+<li><strong>Gold chip</strong> — the file backup isn't working. Nothing is lost: every entry is still saved in the browser. Only the second copy has stopped. Base keeps trying every minute and on each new entry.</li>
+<li><strong>Backup paused — tap to allow</strong> — Chrome needs your OK again, usually after a restart. Tap the chip.</li>
+<li><strong>Last backup 09:05 (downloaded)</strong> — you saved a copy through Download backup now. The chip stays gold until the folder works again.</li>
+</ul>
+<h3>The gold banner on Receive</h3>
+<p>If the backup still fails on the second try, or a change has gone 5 minutes without being saved to the file, a gold <strong>File backup isn't working</strong> banner appears at the top of Receive. It never appears during a call or a correction; it waits until you press Complete or Cancel. It shows when the last backup was and what has changed since, and the cause:</p>
+<ul>
+<li><strong>Allow</strong> — Chrome needs permission again. Tap it, then allow access.</li>
+<li><strong>Choose the folder again</strong> — the folder was moved, deleted or blocked. Pick it (or a new one).</li>
+<li><strong>Try again</strong> — after freeing space (&quot;This device is out of space&quot;) or for any other cause.</li>
+<li><strong>Download backup now</strong> — saves a copy through the browser's downloads straight away. It counts as a backup: the banner stays away until 5 minutes of new changes build up. Not offered when the device is out of space, because the download needs the same disk.</li>
+<li><strong>Hide for 15 min</strong> — the banner comes back after 15 minutes if the backup still isn't working. The chip stays gold.</li>
+</ul>
+<p>After Allow, Choose the folder again or Try again, base saves straight away.</p>
+<h3>Restoring from the file</h3>
+<p>On another device: Race management → Import race → Import configuration, and choose the backup file. A file with records from a different race is refused, and nothing is restored. If the device already holds another race whose record numbers clash, the restore is refused too, so import on a cleared device.</p>
+</section>
 <section class="task">
 <h3>Export modal opens from base station header</h3>
 <p class="description">The base station screen has an import/export button in the header. This test confirms that tapping it opens the data portability dialog where the operator can choose what to export.</p>
@@ -1008,16 +1029,44 @@
 <div class="step"><p class="step-instruction">A new device restores the file — call log and DNF come back</p><img src="assets/base-backs-the-race-up-to-a-folder-and-a-new-device-restores-it-step-05.jpg" alt="A new device restores the file — call log and DNF come back" loading="lazy"></div>
 </div>
 </section>
+<section class="task">
+<h3>Base sees the backup has stopped, keeps working, and fixes it</h3>
+<p class="description"></p>
+<div class="steps">
+<div class="step"><p class="step-instruction">Backups going to a folder — the chip says Backed up</p><img src="assets/base-sees-the-backup-has-stopped-keeps-working-and-fixes-it-step-01.jpg" alt="Backups going to a folder — the chip says Backed up" loading="lazy"></div>
+<div class="step"><p class="step-instruction">The folder is deleted, CP1 calls in — the chip goes gold, no banner yet</p><img src="assets/base-sees-the-backup-has-stopped-keeps-working-and-fixes-it-step-02.jpg" alt="The folder is deleted, CP1 calls in — the chip goes gold, no banner yet" loading="lazy"></div>
+<div class="step"><p class="step-instruction">A minute later the second try fails — the gold banner says why and how to fix it</p><img src="assets/base-sees-the-backup-has-stopped-keeps-working-and-fixes-it-step-03.jpg" alt="A minute later the second try fails — the gold banner says why and how to fix it" loading="lazy"></div>
+<div class="step"><p class="step-instruction">During a call or a correction the banner waits</p><img src="assets/base-sees-the-backup-has-stopped-keeps-working-and-fixes-it-step-04.jpg" alt="During a call or a correction the banner waits" loading="lazy"></div>
+<div class="step"><p class="step-instruction">Download backup now — counts as a backup; the chip stays gold</p><img src="assets/base-sees-the-backup-has-stopped-keeps-working-and-fixes-it-step-05.jpg" alt="Download backup now — counts as a backup; the chip stays gold" loading="lazy"></div>
+<div class="step"><p class="step-instruction">Choose the folder again — the backup is working and the chip clears</p><img src="assets/base-sees-the-backup-has-stopped-keeps-working-and-fixes-it-step-06.jpg" alt="Choose the folder again — the backup is working and the chip clears" loading="lazy"></div>
+</div>
+</section>
 </div>
 <div id="navigation">
 <h2>Navigating the App</h2>
 <p class="chapter-intro">How to move between modules, what to expect on the home screen, and how the app protects active operations from accidental navigation.</p>
 <section class="task">
+<h3>Navigates from race overview to base station</h3>
+<p class="description">From the race overview, a race director can jump straight to the base station. This test clicks the Base Station button on the overview page and confirms the base station operations screen opens.</p>
+<div class="steps">
+<div class="step"><p class="step-instruction">Navigate directly to base station operations</p><img src="assets/navigates-from-race-overview-to-base-station-step-01.jpg" alt="Navigate directly to base station operations" loading="lazy"></div>
+<div class="step"><p class="step-instruction">Base Station — operations screen open</p><img src="assets/navigates-from-race-overview-to-base-station-step-02.jpg" alt="Base Station — operations screen open" loading="lazy"></div>
+</div>
+</section>
+<section class="task">
+<h3>Home page landing shows the race management module card</h3>
+<p class="description">The Race Maintenance module card should always be visible on the home screen so race directors can always find it easily. This test simply confirms the card is present.</p>
+<div class="steps">
+<div class="step"><p class="step-instruction">Home — Race Maintenance module card visible</p><img src="assets/home-page-landing-shows-the-race-management-module-card-step-01.jpg" alt="Home — Race Maintenance module card visible" loading="lazy"></div>
+</div>
+</section>
+<section class="task">
 <h3>Shows protection modal when leaving active checkpoint operation</h3>
 <p class="description">While a checkpoint volunteer is actively recording runners, the app should warn them if they try to navigate away — for example by tapping the back button or going to a different module. This prevents accidentally losing all their recorded data. This test triggers that navigation and confirms the warning appears.</p>
 <div class="steps">
-<div class="step"><p class="step-instruction">Attempt navigation away — go to home /</p><img src="assets/shows-protection-modal-when-leaving-active-checkpoint-operation-step-01.jpg" alt="Attempt navigation away — go to home /" loading="lazy"></div>
-<div class="step"><p class="step-instruction">Protection modal — operation warning or graceful fallback</p><img src="assets/shows-protection-modal-when-leaving-active-checkpoint-operation-step-02.jpg" alt="Protection modal — operation warning or graceful fallback" loading="lazy"></div>
+<div class="step"><p class="step-instruction">Checkpoint view — navigate directly to /checkpoint/1</p><img src="assets/shows-protection-modal-when-leaving-active-checkpoint-operation-step-01.jpg" alt="Checkpoint view — navigate directly to /checkpoint/1" loading="lazy"></div>
+<div class="step"><p class="step-instruction">Attempt navigation away — go to home /</p><img src="assets/shows-protection-modal-when-leaving-active-checkpoint-operation-step-02.jpg" alt="Attempt navigation away — go to home /" loading="lazy"></div>
+<div class="step"><p class="step-instruction">Protection modal — operation warning or graceful fallback</p><img src="assets/shows-protection-modal-when-leaving-active-checkpoint-operation-step-03.jpg" alt="Protection modal — operation warning or graceful fallback" loading="lazy"></div>
 </div>
 </section>
 <section class="task">
@@ -1043,27 +1092,19 @@
 </div>
 </section>
 <section class="task">
-<h3>Navigates from race overview to base station</h3>
-<p class="description">From the race overview, a race director can jump straight to the base station. This test clicks the Base Station button on the overview page and confirms the base station operations screen opens.</p>
-<div class="steps">
-<div class="step"><p class="step-instruction">Navigate directly to base station operations</p><img src="assets/navigates-from-race-overview-to-base-station-step-01.jpg" alt="Navigate directly to base station operations" loading="lazy"></div>
-<div class="step"><p class="step-instruction">Base Station — operations screen open</p><img src="assets/navigates-from-race-overview-to-base-station-step-02.jpg" alt="Base Station — operations screen open" loading="lazy"></div>
-</div>
-</section>
-<section class="task">
-<h3>Home page landing shows the race management module card</h3>
-<p class="description">The Race Maintenance module card should always be visible on the home screen so race directors can always find it easily. This test simply confirms the card is present.</p>
-<div class="steps">
-<div class="step"><p class="step-instruction">Home — Race Maintenance module card visible</p><img src="assets/home-page-landing-shows-the-race-management-module-card-step-01.jpg" alt="Home — Race Maintenance module card visible" loading="lazy"></div>
-</div>
-</section>
-<section class="task">
 <h3>Home shows the three roles, the current race and Scan race QR code</h3>
 <p class="description"></p>
 <div class="steps">
 <div class="step"><p class="step-instruction">Home — choose your role: Checkpoint, Base station or Race setup</p><img src="assets/home-shows-the-three-roles-the-current-race-and-scan-race-qr-code-step-01.jpg" alt="Home — choose your role: Checkpoint, Base station or Race setup" loading="lazy"></div>
 <div class="step"><p class="step-instruction">Current race card shows the race name, checkpoints and start time</p><img src="assets/home-shows-the-three-roles-the-current-race-and-scan-race-qr-code-step-02.jpg" alt="Current race card shows the race name, checkpoints and start time" loading="lazy"></div>
 <div class="step"><p class="step-instruction">Scan race QR code opens the import screen</p><img src="assets/home-shows-the-three-roles-the-current-race-and-scan-race-qr-code-step-03.jpg" alt="Scan race QR code opens the import screen" loading="lazy"></div>
+</div>
+</section>
+<section class="task">
+<h3>Footer names the club</h3>
+<p class="description"></p>
+<div class="steps">
+<div class="step"><p class="step-instruction">Footer — &quot;Ipswich &amp; District Radio Club · VK4WIP&quot;</p><img src="assets/footer-names-the-club-step-01.jpg" alt="Footer — &quot;Ipswich &amp; District Radio Club · VK4WIP&quot;" loading="lazy"></div>
 </div>
 </section>
 <section class="task">
@@ -1085,13 +1126,6 @@
 <p class="description"></p>
 <div class="steps">
 <div class="step"><p class="step-instruction">Unmark — Undo shows, then goes by itself</p><img src="assets/undo-bar-clears-itself-after-about-six-seconds-step-01.jpg" alt="Unmark — Undo shows, then goes by itself" loading="lazy"></div>
-</div>
-</section>
-<section class="task">
-<h3>Footer names the club</h3>
-<p class="description"></p>
-<div class="steps">
-<div class="step"><p class="step-instruction">Footer — &quot;Ipswich &amp; District Radio Club · VK4WIP&quot;</p><img src="assets/footer-names-the-club-step-01.jpg" alt="Footer — &quot;Ipswich &amp; District Radio Club · VK4WIP&quot;" loading="lazy"></div>
 </div>
 </section>
 </div>
@@ -1147,27 +1181,14 @@
 </div>
 </section>
 <section class="task">
-<h3>Settings cancel undoes the theme preview</h3>
-<p class="description"></p>
-<div class="steps">
-<div class="step"><p class="step-instruction">Pick Dark — the page previews it; Cancel puts Light back</p><img src="assets/settings-cancel-undoes-the-theme-preview-step-01.jpg" alt="Pick Dark — the page previews it; Cancel puts Light back" loading="lazy"></div>
-</div>
-</section>
-<section class="task">
-<h3>Settings persist after reload</h3>
-<p class="description"></p>
-<div class="steps">
-<div class="step"><p class="step-instruction">Reload — still Dark</p><img src="assets/settings-persist-after-reload-step-01.jpg" alt="Reload — still Dark" loading="lazy"></div>
-</div>
-</section>
-<section class="task">
 <h3>Locked buttons look locked</h3>
 <p class="description"></p>
 <div class="steps">
-<div class="step"><p class="step-instruction">Read-out — Next is locked until every number is ticked</p><img src="assets/locked-buttons-look-locked-step-01.jpg" alt="Read-out — Next is locked until every number is ticked" loading="lazy"></div>
-<div class="step"><p class="step-instruction">Share race — Show full screen is locked when the race is too big for one QR</p><img src="assets/locked-buttons-look-locked-step-02.jpg" alt="Share race — Show full screen is locked when the race is too big for one QR" loading="lazy"></div>
-<div class="step"><p class="step-instruction">Base Receive — Complete and At now are locked with nothing to send</p><img src="assets/locked-buttons-look-locked-step-03.jpg" alt="Base Receive — Complete and At now are locked with nothing to send" loading="lazy"></div>
-<div class="step"><p class="step-instruction">DNF / DNS — &quot;Add numbers to mark&quot; is locked</p><img src="assets/locked-buttons-look-locked-step-04.jpg" alt="DNF / DNS — &quot;Add numbers to mark&quot; is locked" loading="lazy"></div>
+<div class="step"><p class="step-instruction">Mark off — Mark is locked until a number is typed</p><img src="assets/locked-buttons-look-locked-step-01.jpg" alt="Mark off — Mark is locked until a number is typed" loading="lazy"></div>
+<div class="step"><p class="step-instruction">Read-out — Next is locked until every number is ticked</p><img src="assets/locked-buttons-look-locked-step-02.jpg" alt="Read-out — Next is locked until every number is ticked" loading="lazy"></div>
+<div class="step"><p class="step-instruction">Share race — Show full screen is locked when the race is too big for one QR</p><img src="assets/locked-buttons-look-locked-step-03.jpg" alt="Share race — Show full screen is locked when the race is too big for one QR" loading="lazy"></div>
+<div class="step"><p class="step-instruction">Base Receive — Complete and At now are locked with nothing to send</p><img src="assets/locked-buttons-look-locked-step-04.jpg" alt="Base Receive — Complete and At now are locked with nothing to send" loading="lazy"></div>
+<div class="step"><p class="step-instruction">DNF / DNS — &quot;Add numbers to mark&quot; is locked</p><img src="assets/locked-buttons-look-locked-step-05.jpg" alt="DNF / DNS — &quot;Add numbers to mark&quot; is locked" loading="lazy"></div>
 </div>
 </section>
 <section class="task">
@@ -1186,6 +1207,20 @@
 <div class="step"><p class="step-instruction">Callout in Sunlight</p><img src="assets/sunlight-on-the-working-screens-step-02.jpg" alt="Callout in Sunlight" loading="lazy"></div>
 <div class="step"><p class="step-instruction">Read-out in Sunlight</p><img src="assets/sunlight-on-the-working-screens-step-03.jpg" alt="Read-out in Sunlight" loading="lazy"></div>
 <div class="step"><p class="step-instruction">Base Receive in Sunlight</p><img src="assets/sunlight-on-the-working-screens-step-04.jpg" alt="Base Receive in Sunlight" loading="lazy"></div>
+</div>
+</section>
+<section class="task">
+<h3>Settings cancel undoes the theme preview</h3>
+<p class="description"></p>
+<div class="steps">
+<div class="step"><p class="step-instruction">Pick Dark — the page previews it; Cancel puts Light back</p><img src="assets/settings-cancel-undoes-the-theme-preview-step-01.jpg" alt="Pick Dark — the page previews it; Cancel puts Light back" loading="lazy"></div>
+</div>
+</section>
+<section class="task">
+<h3>Settings persist after reload</h3>
+<p class="description"></p>
+<div class="steps">
+<div class="step"><p class="step-instruction">Reload — still Dark</p><img src="assets/settings-persist-after-reload-step-01.jpg" alt="Reload — still Dark" loading="lazy"></div>
 </div>
 </section>
 </div>
@@ -1257,12 +1292,11 @@
 <div class="step"><p class="step-instruction">Home screen — navigate to Checkpoint Operations</p><img src="assets/volunteer-operates-linked-turnaround-checkpoints-from-one-interface-step-01.jpg" alt="Home screen — navigate to Checkpoint Operations" loading="lazy"></div>
 <div class="step"><p class="step-instruction">Race selection modal — select the Turnaround Ultra race</p><img src="assets/volunteer-operates-linked-turnaround-checkpoints-from-one-interface-step-02.jpg" alt="Race selection modal — select the Turnaround Ultra race" loading="lazy"></div>
 <div class="step"><p class="step-instruction">Checkpoint picker — linked pair shown as single card with link icon</p><img src="assets/volunteer-operates-linked-turnaround-checkpoints-from-one-interface-step-03.jpg" alt="Checkpoint picker — linked pair shown as single card with link icon" loading="lazy"></div>
-<div class="step"><p class="step-instruction">Select the linked pair — navigate to dual checkpoint view</p><img src="assets/volunteer-operates-linked-turnaround-checkpoints-from-one-interface-step-04.jpg" alt="Select the linked pair — navigate to dual checkpoint view" loading="lazy"></div>
-<div class="step"><p class="step-instruction">Dual view loads — CP tab switcher shows CP1 and CP4</p><img src="assets/volunteer-operates-linked-turnaround-checkpoints-from-one-interface-step-05.jpg" alt="Dual view loads — CP tab switcher shows CP1 and CP4" loading="lazy"></div>
-<div class="step"><p class="step-instruction">Mark runners 100 and 101 in CP1 (outbound) via quick entry</p><img src="assets/volunteer-operates-linked-turnaround-checkpoints-from-one-interface-step-06.jpg" alt="Mark runners 100 and 101 in CP1 (outbound) via quick entry" loading="lazy"></div>
-<div class="step"><p class="step-instruction">Switch to CP4 tab — stars appear on runners 100 and 101</p><img src="assets/volunteer-operates-linked-turnaround-checkpoints-from-one-interface-step-07.jpg" alt="Switch to CP4 tab — stars appear on runners 100 and 101" loading="lazy"></div>
-<div class="step"><p class="step-instruction">Mark runner 100 in CP4 (return) via quick entry</p><img src="assets/volunteer-operates-linked-turnaround-checkpoints-from-one-interface-step-08.jpg" alt="Mark runner 100 in CP4 (return) via quick entry" loading="lazy"></div>
-<div class="step"><p class="step-instruction">Overview tab — runner 100 shows Both, runner 101 shows CP1 Only</p><img src="assets/volunteer-operates-linked-turnaround-checkpoints-from-one-interface-step-09.jpg" alt="Overview tab — runner 100 shows Both, runner 101 shows CP1 Only" loading="lazy"></div>
+<div class="step"><p class="step-instruction">Dual view loads — CP tab switcher shows CP1 and CP4</p><img src="assets/volunteer-operates-linked-turnaround-checkpoints-from-one-interface-step-04.jpg" alt="Dual view loads — CP tab switcher shows CP1 and CP4" loading="lazy"></div>
+<div class="step"><p class="step-instruction">Mark runners 100 and 101 in CP1 (outbound) via quick entry</p><img src="assets/volunteer-operates-linked-turnaround-checkpoints-from-one-interface-step-05.jpg" alt="Mark runners 100 and 101 in CP1 (outbound) via quick entry" loading="lazy"></div>
+<div class="step"><p class="step-instruction">Switch to CP4 tab — stars appear on runners 100 and 101</p><img src="assets/volunteer-operates-linked-turnaround-checkpoints-from-one-interface-step-06.jpg" alt="Switch to CP4 tab — stars appear on runners 100 and 101" loading="lazy"></div>
+<div class="step"><p class="step-instruction">Mark runner 100 in CP4 (return) via quick entry</p><img src="assets/volunteer-operates-linked-turnaround-checkpoints-from-one-interface-step-07.jpg" alt="Mark runner 100 in CP4 (return) via quick entry" loading="lazy"></div>
+<div class="step"><p class="step-instruction">Overview tab — runner 100 shows Both, runner 101 shows CP1 Only</p><img src="assets/volunteer-operates-linked-turnaround-checkpoints-from-one-interface-step-08.jpg" alt="Overview tab — runner 100 shows Both, runner 101 shows CP1 Only" loading="lazy"></div>
 </div>
 </section>
 </div>
