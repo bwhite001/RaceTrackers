@@ -3,11 +3,11 @@
  * runners table (db.runners + useRaceStore.runners), which Home reads.
  */
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
-import CheckpointRepository from 'modules/checkpoint-operations/services/CheckpointRepository';
-import { BaseOperationsRepository } from 'modules/base-operations/services/BaseOperationsRepository';
-import useBaseOperationsStore from 'modules/base-operations/store/baseOperationsStore';
-import { useRaceStore } from 'store/useRaceStore';
-import db from 'shared/services/database/schema';
+import CheckpointRepository from '../../src/modules/checkpoint-operations/services/CheckpointRepository';
+import { BaseOperationsRepository } from '../../src/modules/base-operations/services/BaseOperationsRepository';
+import useBaseOperationsStore from '../../src/modules/base-operations/store/baseOperationsStore';
+import { useRaceStore } from '../../src/store/useRaceStore';
+import db from '../../src/shared/services/database/schema';
 
 const RACE = 7001;
 const T = '2026-12-05T08:10:00.000Z';
