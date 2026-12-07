@@ -5,7 +5,7 @@
 
 import { expect } from '@playwright/test';
 
-const BASE_URL = 'http://localhost:3000';
+const BASE_URL = process.env.E2E_BASE_URL || 'http://localhost:3000';
 
 /**
  * Seed a race directly into IndexedDB without going through the setup wizard.
