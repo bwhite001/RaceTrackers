@@ -27,7 +27,7 @@ export default defineConfig({
   timeout: 90000,
   expect: { timeout: 20000 },
   use: {
-    baseURL: 'https://racetrackers.bwhite.id.au',
+    baseURL: 'https://wicen.racetrackers.vk4wip.org.au',
     headless: !hasDisplay,
     trace: 'on-first-retry',
     screenshot: 'on',

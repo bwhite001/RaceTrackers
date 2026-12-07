@@ -76,7 +76,7 @@
 ## 🚀 Demo
 
 ### Live Demo
-🔗 **[Try RaceTracker Pro](https://racetrackers.bwhite.id.au/)** *(Live App)*
+🔗 **[Try RaceTracker Pro](https://wicen.racetrackers.vk4wip.org.au/)** *(Live App)*
 
 ### App Screenshots
 
@@ -437,7 +437,7 @@ The app is deployed automatically via GitHub Actions on every push to `main`.
 1. **Configure GitHub Pages**
    - Go to repository Settings → Pages
    - Source: GitHub Actions
-   - Custom domain: `racetrackers.bwhite.id.au`
+   - Custom domain: `wicen.racetrackers.vk4wip.org.au`
 
 2. **DNS setup** — add a CNAME record:
    ```
@@ -452,7 +452,7 @@ The app is deployed automatically via GitHub Actions on every push to `main`.
 
 4. **Live URL**
    ```
-   https://racetrackers.bwhite.id.au/
+   https://wicen.racetrackers.vk4wip.org.au/
    ```
 
 > Visiting any other URL (e.g. the old `github.io` address) will redirect automatically to the canonical domain.
