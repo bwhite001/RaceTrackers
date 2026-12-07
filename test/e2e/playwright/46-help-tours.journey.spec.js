@@ -1,6 +1,6 @@
 /**
- * Guided tours (driver.js). The home tour runs once on a first visit; every
- * screen's tour can be replayed from Help / Tour. The base station keyboard
+ * Guided tours (driver.js). No tour starts on its own; every screen's tour
+ * opens from Help / Tour. The base station keyboard
  * layer is paused while a tour is open.
  */
 import { test, expect } from './fixtures.js';
@@ -16,17 +16,20 @@ const showing = async (page, t) => {
 };
 
 test.describe('Guided Tours', () => {
-  test('first visit shows the home tour and it can be replayed from Help', async ({ page, step }) => {
-    // The fixture's init script marks the home tour seen and runs first, so on the
-    // first load of this session undo that; reloads keep the real "seen" flag.
-    await page.addInitScript(() => {
-      if (sessionStorage.getItem('pw-tour')) return;
-      sessionStorage.setItem('pw-tour', '1');
-      localStorage.removeItem('rt-tour-seen:home');
+  test('home tour stays closed on first visit and opens from Help', async ({ page, step }) => {
+    // The fixture marks the home tour seen; clear it so this is a true first visit.
+    await page.addInitScript(() => localStorage.removeItem('rt-tour-seen:home'));
+
+    await step('First visit — no tour, Help button in the header', async () => {
+      await page.goto(`${BASE}/`);
+      await expect(page.getByRole('button', { name: 'Help' })).toBeVisible();
+      await page.waitForTimeout(500);
+      await expect(popover(page)).toBeHidden();
     });
 
-    await step('Home tour opens on first visit', async () => {
-      await page.goto(`${BASE}/`);
+    await step('Help → Take the tour', async () => {
+      await page.getByRole('button', { name: 'Help' }).click();
+      await page.getByRole('button', { name: /take the tour/i }).click();
       await showing(page, 'Checkpoint');
     });
 
@@ -41,21 +44,6 @@ test.describe('Guided Tours', () => {
       await expect(page.getByText('Race Tracker Pro — Help')).toBeHidden();
       await showing(page, 'Help and tours');
       await popover(page).getByRole('button', { name: /done/i }).click();
-      await expect(popover(page)).toBeHidden();
-    });
-
-    await step('Reload — tour does not reappear', async () => {
-      await page.reload();
-      await expect(page.getByRole('button', { name: 'Help' })).toBeVisible();
-      await page.waitForTimeout(500);
-      await expect(popover(page)).toBeHidden();
-    });
-
-    await step('Replay from Help → Take the tour', async () => {
-      await page.getByRole('button', { name: 'Help' }).click();
-      await page.getByRole('button', { name: /take the tour/i }).click();
-      await showing(page, 'Checkpoint');
-      await page.keyboard.press('Escape');
       await expect(popover(page)).toBeHidden();
     });
   });

@@ -24,7 +24,7 @@ import { categorizeRaces } from '../../utils/raceStatistics';
 import { useRaceStore } from '../../store/useRaceStore';
 import StorageService from '../../services/storage';
 import useNavigationStore, { MODULE_TYPES } from '../../shared/store/navigationStore';
-import { startTour, hasSeenTour } from '../../shared/tours/startTour';
+import { startTour } from '../../shared/tours/startTour';
 
 /**
  * Build checkpoint picker items, grouping linked pairs into a single entry.
@@ -88,11 +88,6 @@ const LandingPage = () => {
   useEffect(() => {
     loadRaces();
   }, []);
-
-  // First visit: show the home tour once the role cards have rendered
-  useEffect(() => {
-    if (!isLoading && !hasSeenTour('home')) startTour('home');
-  }, [isLoading]);
 
   const replayHomeTour = () => {
     setShowHelp(false);
