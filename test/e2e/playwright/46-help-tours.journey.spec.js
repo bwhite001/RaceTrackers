@@ -6,7 +6,7 @@
 import { test, expect } from './fixtures.js';
 import { seedRace } from '../../../scripts/ui-validation/seed.mjs';
 
-const BASE = 'http://localhost:3000';
+const BASE = process.env.E2E_BASE_URL || 'http://localhost:3000';
 const popover = (page) => page.locator('.driver-popover');
 const title = (page) => page.locator('.driver-popover-title');
 /** Title shown and the fade-in finished, so the step's screenshot isn't half-transparent */
